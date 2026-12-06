@@ -50,9 +50,12 @@ public class UserOrderHistoryController {
 	    	
 	    	return "redirect:/login";
 	    }
+	    System.out.println("user : " + user.getId());
 	//    List<Order> orders = orderRepository.findByUserIdPendingFirst(user.getId());
 	    List<Order> orders = orderRepository.findByIdAndCancelFlagNot(user.getId());
-	    List <Order > cancelledOrders = orderRepository.findByIdAndCancelFlag(user.getId());
+	    
+	    System.out.println(orders.size());
+	    List <Order > cancelledOrders = orderRepository.findByUserIdAndCancelFlag(user.getId());
 	    Boolean isnull = false;
 	    Boolean isCancelledNull = false;
 	    if(orders.isEmpty()  ) {

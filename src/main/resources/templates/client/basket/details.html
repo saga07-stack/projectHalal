@@ -144,9 +144,9 @@
     </div>
   </div>
 </div>
-<div th:if="${cancelStatus}" >
-<form th:action="@{/cancel/order/input/form}"> 
-<input type="hidden" name ="orderNumber" th:value="${orderNumber}" >
+<div th:if="${isCancelStatus}" >
+<form th:action="@{/cancel/order/input/form}" method="post" > 
+<input type="hidden" name ="orderNumber"  th:value="${orderNumber}"  >
 <button type="submit" > Cancel Order </button>
 
 </form>

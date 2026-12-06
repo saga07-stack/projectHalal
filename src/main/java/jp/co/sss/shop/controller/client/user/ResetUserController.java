@@ -67,7 +67,7 @@ public class ResetUserController {
 			int verificationCode = codeGenerator.RandomNumberGenerator();
 
 			// Send email with code
-			emailService.sendVerificationCode(email, verificationCode);
+			emailService.resetVerificationCode(email, verificationCode);
 
 			// Store code in session
 			session.setAttribute("resetVerificationCode", verificationCode);

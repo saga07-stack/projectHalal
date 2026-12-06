@@ -14,7 +14,11 @@
 			<dt class="title_area_no_shadow" th:text="#{admin.menu}"></dt>
 			<div class="link_are_containe">
 			<dd class="link_area">
-			<a th:href="@{/admin/user/list}" th:text="#{admin.menu.user.list}"></a></dd>
+			<a th:href="@{/admin/user/list}" th:text="#{admin.menu.user.list}"></a>
+			  <dd class="link_area"><a th:href="@{/admin/order/cancel/list}" >Cancel Request</a></dd>
+			</dd>
+			
+			
 			<th:block th:if="${session.user.authority == 1}">
 				<dd id="counts" class="link_area"><a th:href="@{/admin/order/list}" th:text="#{admin.menu.order.list}"></a><span id="count_badge">0</span></dd>
 			
