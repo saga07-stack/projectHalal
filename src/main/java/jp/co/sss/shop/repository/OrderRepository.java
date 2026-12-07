@@ -57,7 +57,8 @@ List<Order> findByUserIdAndCancelFlag(@Param("userId") Integer userId);
 @Query("select o from Order  o where o.cancelFlag != 0")
 List <Order> findByCancelFlag(@Param("cancelFlag") Integer cancelFlag);
 
-
+@Query("select o from Order o where o.user.id = :userId ")
+List<Order>findByUserId(@Param("userId") Integer userId);
 
 }
 

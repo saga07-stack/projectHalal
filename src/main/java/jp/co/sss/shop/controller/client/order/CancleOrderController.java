@@ -15,13 +15,15 @@ import jakarta.servlet.http.HttpSession;
 import jp.co.sss.shop.bean.UserBean;
 import jp.co.sss.shop.entity.Order;
 import jp.co.sss.shop.entity.OrderInquiries;
+import jp.co.sss.shop.entity.User;
 import jp.co.sss.shop.repository.OrderInquiriesRepository;
 import jp.co.sss.shop.repository.OrderRepository;
+import jp.co.sss.shop.repository.UserRepository;
 import jp.co.sss.shop.service.EmailService;
 
 @Controller
 public class CancleOrderController {
-
+    @Autowired private UserRepository userRepository;
 	@Autowired private OrderInquiriesRepository oIRepository; 
 	@Autowired private OrderRepository oRepo;
 	@Autowired private EmailService mailService;
@@ -133,6 +135,13 @@ public class CancleOrderController {
 		System.out.println("user email : " + order.getUser().getEmail());
 		String userName = order.getUser().getName();
 		mailService.cancelRequestMail(order.getUser().getEmail(), orderId,userName, session.getAttribute("reasons").toString(), session.getAttribute("note").toString());
+		
+		List <User> user = userRepository.findByAuthorityAndDeleteFlag();
+		
+		for (User admin : user) {
+			
+			mailService.cancelRequestMailForAdmin(admin.getEmail(),orderId, userName, session.getAttribute("reasons").toString(), session.getAttribute("note").toString());
+		}
 		
 		
 		

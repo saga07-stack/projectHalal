@@ -84,6 +84,26 @@ public class EmailService {
         }
     }
     
+    public void  cancelRequestMailForAdmin(String toEmail, int orderId,String userName, String reasons,  String note) {
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+            // Email address same, but display name = "Nepali Pasal"
+            helper.setFrom(new InternetAddress(fromEmail, "Nepali Pasal"));
+            helper.setTo(toEmail);
+            helper.setSubject("Order Cancel Notification - Nepali Pasal");
+
+            String htmlContent = cancelRequestMailTmp(orderId,  userName,reasons, note);
+            helper.setText(htmlContent, true); // true = isHtml
+
+            mailSender.send(message);
+
+        } catch (MessagingException | UnsupportedEncodingException e) {
+            e.printStackTrace();
+            // production ma proper logging + exception handling gara
+        }
+    }
     
     
     private String cancelRequestMailTmp(int orderNumber , String userName, String reasons,  String note) {
