@@ -12,27 +12,59 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.servlet.http.HttpSession;
+import jp.co.sss.shop.bean.UserBean;
 import jp.co.sss.shop.entity.Order;
 import jp.co.sss.shop.entity.OrderInquiries;
+import jp.co.sss.shop.entity.User;
 import jp.co.sss.shop.repository.OrderInquiriesRepository;
 import jp.co.sss.shop.repository.OrderRepository;
+import jp.co.sss.shop.repository.UserRepository;
+import jp.co.sss.shop.service.EmailService;
 
 @Controller
 public class CancleOrderController {
-
+    @Autowired private UserRepository userRepository;
 	@Autowired private OrderInquiriesRepository oIRepository; 
 	@Autowired private OrderRepository oRepo;
-	
-	@RequestMapping(path = "cancel/order/input/form", method = {RequestMethod.GET, RequestMethod.POST})
+	@Autowired private EmailService mailService;
+	@RequestMapping(path = "cancel/order/input/form", method = { RequestMethod.POST})
 	public String cancleOrderProcess(
-			@RequestParam(name ="orderNumber", required = false ) Integer orderId,
+			//@PathVariable(name = "orderNumber", required = false) Integer orderId,
+			@RequestParam("orderNumber" ) Integer orderId,
 			Model  model ,
 			HttpSession session
 			) {
-		model.addAttribute("orderNumber", orderId);
-		model.addAttribute("orderId", orderId);
-		System.out.println("orderId : " + orderId);
+		UserBean user = (UserBean) session.getAttribute("user");
 		
+		Order order = oRepo.findById(orderId).orElse(null); // 
+		
+		if(order.getUser().getId().equals(user.getId() )) {
+			model.addAttribute("orderNumber", orderId);
+			model.addAttribute("orderId", orderId);
+			System.out.println("orderId : " + orderId);
+			session.setAttribute("orderId", orderId);
+			return "redirect:/cancel/order/input/form";
+	
+			
+		}else {
+			
+			return "redirect:/";
+		}
+		
+		
+		
+		
+		
+		
+			}
+	
+	
+	@RequestMapping(path="cancel/order/input/form" , method = RequestMethod.GET)
+	public String cancelOrderProcessInputForm( 
+			Model model ,
+			HttpSession session ) {
+		 model.addAttribute("orderId", session.getAttribute("orderId"));
+		 System.out.println("orderId : " + session.getAttribute("orderId"));
 		return "client/order/cancleOrderInputForm";
 	}
 	
@@ -40,13 +72,13 @@ public class CancleOrderController {
 	public String cancelOrderConfirmation(
 			@RequestParam (name = "reasons", required = false) List<String> reasons ,
 			@RequestParam (name ="note", required = false ) String note,
-			@RequestParam(name="orderNumber" ,required = false)  Integer orderId,
+			
 			Model model,
 			HttpSession session
 			) throws Exception {
 		session.setAttribute("reasons", reasons);
 		session.setAttribute("note", note);
-		System.out.println("orderId : " + orderId);
+		
 		System.out.println("note : " + note);
 		Boolean errorFlag = false; 
 		if(reasons == null || reasons.isEmpty() ) {
@@ -69,7 +101,8 @@ public class CancleOrderController {
 		}
 			
 		}
-		session.setAttribute("cancelOrderNumber", orderId );
+  
+		System.out.println("orderid :" + session.getAttribute("orderId"));
 		return "client/order/orderCancelConfirmation";
 	}
 	
@@ -78,8 +111,8 @@ public class CancleOrderController {
          HttpSession session    		
     		)	{
  
-		session.getAttribute("cancelOrderNumber");
-		Integer orderId = (Integer) session.getAttribute("cancelOrderNumber");
+		session.getAttribute("orderId");
+		Integer orderId = (Integer) session.getAttribute("orderId");
 		
 		Order order = oRepo.findById(orderId).orElse(null);
 		order.setStatus("cancelled Requested");
@@ -97,7 +130,24 @@ public class CancleOrderController {
 		orderInquiries.setMemo(session.getAttribute("reason"));
 		
 		oIRepository.save(orderInquiries);
+		System.out.println("reason : " + session.getAttribute("reasons"));
+		
+		System.out.println("user email : " + order.getUser().getEmail());
+		String userName = order.getUser().getName();
+		mailService.cancelRequestMail(order.getUser().getEmail(), orderId,userName, session.getAttribute("reasons").toString(), session.getAttribute("note").toString());
+		
+		List <User> user = userRepository.findByAuthorityAndDeleteFlag();
+		
+		for (User admin : user) {
+			
+			mailService.cancelRequestMailForAdmin(admin.getEmail(),orderId, userName, session.getAttribute("reasons").toString(), session.getAttribute("note").toString());
+		}
+		
+		
+		
+		
 		session.removeAttribute("cancelOrderNumber");
+		session.removeAttribute("orderId");
 		return "client/order/cancelRequestComplete";
 	}
 	

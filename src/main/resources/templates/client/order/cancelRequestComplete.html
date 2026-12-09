@@ -7,14 +7,23 @@
 <title>Cancel order complete </title>
 </head>
 <body>
+<h2>Refund successful</h2>
+    <p>You will be redirected to the home page in <span id="count" style="color:red" >10</span> seconds.</p>
+    <a th:href="@{/}"><button type="button">Go to Home</button></a>
 
-<p> It will take a few second for redirect to the home page of the site  <br>
-if the page is not redirect automatically then you can also click the button  </p>
-
-<form th:action ="@{/}" >
-<input type ="submit" value ="home" >
-</form>
-
+    <!-- Option 2: JS countdown (user le second dekhna sakchha) -->
+    <script th:inline="javascript">
+        let seconds = 10;
+        const home = /*[[@{/}]]*/ '/';
+        const timer = setInterval(() => {
+            seconds--;
+            document.getElementById('count').textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.href = home;
+            }
+        }, 1000);
+    </script>
 
 
 </body>

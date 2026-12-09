@@ -48,17 +48,17 @@ public interface OrderRepository extends JpaRepository<Order, Integer> {
   List<Integer> findByStatusCount();
 
 @Query(""
-		+ "select o from Order o where o.cancelFlag = 0 ")
-List <Order> findByIdAndCancelFlagNot(@Param("id") Integer id);
+		+ "select o from Order o where o.user.id = :userId and  o.cancelFlag = 0 ")
+List <Order> findByIdAndCancelFlagNot(@Param("userId") Integer userId);
 
-@Query (""
-		+ "select o from Order o where o.cancelFlag != 0")
-List <Order> findByIdAndCancelFlag(@Param("id") Integer id);
+@Query("select o from Order o where o.user.id = :userId and o.cancelFlag != 0")
+List<Order> findByUserIdAndCancelFlag(@Param("userId") Integer userId);
 
 @Query("select o from Order  o where o.cancelFlag != 0")
 List <Order> findByCancelFlag(@Param("cancelFlag") Integer cancelFlag);
 
-
+@Query("select o from Order o where o.user.id = :userId ")
+List<Order>findByUserId(@Param("userId") Integer userId);
 
 }
 

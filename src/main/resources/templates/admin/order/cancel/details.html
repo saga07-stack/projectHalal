@@ -71,7 +71,7 @@
 
   <form th:action="@{/admin/order/cancel/reject/{id}(id=${orders.id})}" method="post">
     <input type="submit" class="back_button"
-           th:value="${orders.cancelFlag >= 2} ? 'Already approved' : 'Reject'"
+           th:value="${orders.cancelFlag >= 2} ? ' Rejected' : 'Reject'"
            th:disabled="${(orders.cancelFlag >= 2 and user.authority == 1) or orders.cancelFlag >= 4}" />
   </form>
 

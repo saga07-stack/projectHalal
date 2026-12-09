@@ -54,7 +54,17 @@ public class OrderBean {
 
 	private String status;
 	
+	private Integer cancelFlag;
 	
+	
+	public Integer getCancelFlag() {
+		return cancelFlag;
+	}
+
+	public void setCancelFlag(Integer cancelFlag) {
+		this.cancelFlag = cancelFlag;
+	}
+
 	/**
 	 * 注文IDの取得
 	 * @return 注文ID

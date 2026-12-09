@@ -1,5 +1,6 @@
 package jp.co.sss.shop.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -65,5 +66,9 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 	@Transactional
 	@Query("UPDATE User u SET u.password = :newPassword WHERE u.email = :email")
 	int updatePasswordByEmail(@Param("email") String email, @Param("newPassword") String newPassword);
+	
+	
+	@Query("select u from User u where u.authority =1 and u.deleteFlag = 0")
+	List<User> findByAuthorityAndDeleteFlag();
 
 }

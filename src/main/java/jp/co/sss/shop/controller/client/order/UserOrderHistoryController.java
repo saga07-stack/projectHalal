@@ -50,30 +50,56 @@ public class UserOrderHistoryController {
 	    	
 	    	return "redirect:/login";
 	    }
+	    System.out.println("user : " + user.getId());
 	//    List<Order> orders = orderRepository.findByUserIdPendingFirst(user.getId());
-	    List<Order> orders = orderRepository.findByIdAndCancelFlagNot(user.getId());
-	    List <Order > cancelledOrders = orderRepository.findByIdAndCancelFlag(user.getId());
+	    //List<Order> orders = orderRepository.findByIdAndCancelFlagNot(user.getId());
+	    List<Order> orders = orderRepository.findByUserId(user.getId());
+	    
+	    System.out.println(orders.size());
+	    
+	   List <Order > cancelledOrders = orderRepository.findByUserIdAndCancelFlag(user.getId());
 	    Boolean isnull = false;
 	    Boolean isCancelledNull = false;
-	    if(orders.isEmpty()  ) {
-	    	isnull = true;
-	    		        model.addAttribute("message", "Your Order history is empty.");
-	    				model.addAttribute("isnull", isnull);
-	    				
-	    }else if (cancelledOrders.isEmpty()){
+	    if (cancelledOrders.isEmpty()){
 	    	isCancelledNull = true;
 	        model.addAttribute("message", "Your Order history is empty.");
 	    	model.addAttribute("isCancelledNull", isCancelledNull);
 	    	
 	    	
-	    }else {
-			isnull = false;
-			model.addAttribute("isnull", isnull);
-			model.addAttribute("orders", orders);
-			model.addAttribute("cancelledOrders", cancelledOrders);
+	    }else{
+	    	List<OrderBean> cancelOrderBeans = new ArrayList<>();
+	    	List<OrderBean> orderBeans = new ArrayList<>();
+	    	for(Order order :orders) {
+	    		OrderBean orderBean = new OrderBean();
+	    		orderBean.setId(order.getId());
+    			orderBean.setInsertDate(order.getInsertDate().toString());
+    			orderBean.setStatus(order.getStatus());
+	    		orderBean.setCancelFlag(order.getCancelFlag());
+	    		
+	    		if(order.getCancelFlag() >=1) {
+	    			
+	    			cancelOrderBeans.add(orderBean);
+	    			
+	    		}else {
+	    			orderBeans.add(orderBean);
+	    		}
+	    		
+	    		model.addAttribute("orders", orderBeans);
+	    		
+	    		model.addAttribute("cancelledOrders", cancelOrderBeans);
+	    	}
+	    	if(cancelledOrders.isEmpty()) {
+	    		isnull = true;
+		        model.addAttribute("message", "Your Order history is empty.");
+		    	model.addAttribute("isnull", isnull);
+	    	}
+	  
+	    	
+	    	
+	    	
+	    }
 	    
-						
-		}
+	    
 	    
 	    
 	    return "client/basket/basket";
