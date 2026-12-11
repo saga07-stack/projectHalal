@@ -9,9 +9,15 @@
 
 <body class="admin user_list">
 	<h2 th:class="title" th:text="#{user}+#{title.list}"></h2>
+	
+	
+	
+	
 	<form th:if="${registrable}" th:action="@{/admin/user/regist/input}" method="post" class="sign_up_form">
 		<input type="submit" value="会員新規登録" class="menu_button" />
 	</form>
+	
+	
 
 	<!--/* 追加登録不可メッセージ */-->
 	<ul class="error_message" th:unless="${registrable}">

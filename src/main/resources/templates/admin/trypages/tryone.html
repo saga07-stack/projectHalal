@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<input type="text" id="keyword" placeholder="Name ya email khoja...">
+
+<table id="userTable">
+    <thead id="userTableHead">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="userTableBody">
+        <!-- JS le yaha row halcha -->
+    </tbody>
+</table>
+
+
+
+
+<script> 
+const keywordInput = document.getElementById('keyword');
+const tbody = document.getElementById('userTableBody');
+const fixedUrl = "http://localhost:55000/shared_shop/";
+let details = [];
+
+async function loadAllDetails() {
+    const response = await fetch(`${fixedUrl}admin/try/user/list`);
+    details = await response.json();
+    renderUsers(details);               // pahila sabai dekhaune
+}
+
+function renderUsers(users) {
+    tbody.innerHTML = '';               // purano row hataune
+
+    if (users.length === 0) {
+        const tr = tbody.insertRow();
+        const td = tr.insertCell();
+        td.colSpan = 2;                 // dui column bhari
+        td.textContent = 'Kehi bhetiyena';
+        return;
+    }
+
+    users.forEach(u => {
+        const tr = tbody.insertRow();
+        tr.insertCell().textContent = u.name;
+        tr.insertCell().textContent = u.email;
+    });
+}
+
+keywordInput.addEventListener('input', function () {
+    const keyword = keywordInput.value.trim().toLowerCase();
+    const filtered = details.filter(u =>
+        u.name.toLowerCase().includes(keyword) ||
+        u.email.toLowerCase().includes(keyword)
+    );
+    renderUsers(filtered);
+});
+
+loadAllDetails();
+
+
+
+
+
+</script>
+
+
+
+
+</body>
+</html>
