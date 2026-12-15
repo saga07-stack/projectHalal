@@ -764,7 +764,7 @@ function goBack() {
 
 const categoryBtn = document.getElementById("categoryBtn");
 const categoryList = document.getElementById("categoryList");
-
+  if(categoryBtn){
 	categoryBtn.addEventListener("click",()=>{
 		const popup = document.getElementById("categoryPopup");
 		if(!popup) return;
@@ -790,7 +790,7 @@ const categoryList = document.getElementById("categoryList");
 			console.log("Error fetching category data:", error);
 		})
 	})
-
+}
 // Close category popup when clicking outside of it
 document.addEventListener("click", function(event) {
 	const popup = document.getElementById("categoryPopup");
@@ -808,7 +808,7 @@ const count_badge = document.getElementById("count_badge");
 	const trackingDetail = document.getElementById("trackingDetail");
 	const trackingDetails = document.getElementById("trackingDetails");
 
-	
+	if(trackingDetail){ 
 	trackingDetail.addEventListener("click", ()=>{
 	alert("trackingDetails clicked");
 	const orderId = trackingDetail.dataset.orderId;
@@ -827,6 +827,8 @@ const count_badge = document.getElementById("count_badge");
 		})
 	
 	});
+	
+	}
 	
 	
 	

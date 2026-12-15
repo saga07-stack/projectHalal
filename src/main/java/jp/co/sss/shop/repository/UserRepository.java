@@ -70,5 +70,10 @@ public interface UserRepository extends JpaRepository<User, Integer> {
 	
 	@Query("select u from User u where u.authority =1 and u.deleteFlag = 0")
 	List<User> findByAuthorityAndDeleteFlag();
+	@Query("SELECT u FROM User u " +
+	           "WHERE u.deleteFlag = 0 AND  " +
+	           "(LOWER(u.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+	           " OR LOWER(u.email) LIKE LOWER(CONCAT('%', :keyword, '%')))")
+	    List<User> searchCustomers(@Param("keyword") String keyword, Pageable pageable);
 
 }

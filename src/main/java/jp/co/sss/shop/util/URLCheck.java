@@ -100,7 +100,8 @@ public class URLCheck {
 	 *         If none match → false (this URL is outside the System Admin's allowed
 	 *         scope).
 	 *         ------------------------------------------------------------------
-	 */
+	   yo auth 0 ko url check garne       
+	  */
 	public static boolean isURLForSystemAdmin(String requestURL) {
 		boolean isCheckURLOK = false;
 		if (isURLForStaticFile(requestURL) || requestURL.endsWith("/login") || requestURL.indexOf("admin/menu") != -1
@@ -109,7 +110,8 @@ public class URLCheck {
 				|| requestURL.indexOf("admin/order/cancel/detail") != -1
 				|| requestURL.indexOf("admin/order/cancel/approve") != -1
 				|| requestURL.indexOf("admin/order/cancel/reject") != -1
-
+				|| requestURL.indexOf("admin/try/user/list") != -1
+				|| requestURL.indexOf("admin/try/list") != -1
 				|| requestURL.indexOf("admin/expired/list/all") != -1 || requestURL.indexOf("admin/notification") != -1
 				|| requestURL.endsWith("/logout")) {
 			// URLのリクエスト先がフィルタ実行対象である場合
@@ -147,12 +149,14 @@ public class URLCheck {
 	 *         contains "admin/category" - contains "admin/item" - contains
 	 *         "admin/order"
 	 *         ------------------------------------------------------------------
+	          yo auth 1 ko url check garne
 	 */
 	public static boolean istURLForAdmin(String requestURL) {
 		boolean isCheckURLOK = false;
 		if (isURLForStaticFile(requestURL) || isURLForSystemAdmin(requestURL)
 				|| requestURL.indexOf("admin/category") != -1 || requestURL.indexOf("admin/item") != -1
 				|| requestURL.indexOf("admin/cancel/list") != -1
+				
 				|| requestURL.indexOf("admin/order/cancel/detail") != -1
 				|| requestURL.indexOf("admin/notification") != -1 || requestURL.indexOf("admin/order") != -1) {
 			// URLのリクエスト先がフィルタ実行対象である場合

@@ -1,0 +1,28 @@
+1. Customer le cancel request pathauncha
+2. Server: random token banaucha -> DB ma save (created_at, expires_at = +1 din, used = 0)
+3. Admin lai mail jancha: .../admin/order/cancel/mail/{token}
+4. Admin link click garcha -> login check -> token valid check -> detail page dekhaucha (GET, kehi change hudaina)
+5. Admin "Approve/Reject" button thichcha (POST) -> token valid check -> order update -> used = 1
+6. Pheri same link kholyo bhane -> "already used" error
+
+
+
+aailea mailea last day 10 gate tera order cancel bhayo bhane mail ma url send garne step gardai thyea bhane 
+mero urlpath simple ra predictable bhayeako lay real world project jastai gardai thyea ani aailea kata aayea
+ ra ka samma garea bhanne kura nai tha pauna sakina ra aailea ko field check garda ordercanceltoken ko table 
+ banesakeako cha ra service ma creater pani cha aaba hami lay tyo mail ma send garda tyo token creater lai 
+ trigger banayera connect garera page kholne ra controller banaune process baki nai cha aajai 
+ 
+ II. ani tyo admin/try/list ko mission bhaneako mero users haru ko data react ko jastai tarika lay show garne bhanauna 
+ khojdai thyea aailea result kei aako chaina so yesko lagi aailea gara ra herchu halka code read gareara ani k garne 
+ step haru bhujna khojchu 
+ 
+ problem shyad mero repository ma tyo search ramro sanga bhako chaina check garne bereak pachi  
+ aailea repo ma search garda normally users haru found bhaierako awasta cha bhane aaba restapi check garne 
+aailea request 400 aako cha ani aailea ko structure ma kei problem cha jasto cha so ghr gayera first ma check garne 
+bhand pani restructure garne 1 st ma function banaune ani tyo page load huda tyo function call gareara data save garne ani tespachi arko funciton 
+create gareara  input ko  field sanga check garna laune 
+ 
+ 
+ 
+ 
