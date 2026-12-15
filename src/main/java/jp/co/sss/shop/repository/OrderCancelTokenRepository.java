@@ -15,11 +15,13 @@ public interface OrderCancelTokenRepository extends JpaRepository<OrderCancelTok
 	 Optional<OrderCancelToken> findByToken(String token);
 	
 	
-	@Modifying
-	@Query("UPDATE OrderCancelToken t SET t.used = true, t.usedAt = :now WHERE t.token = :token AND"
-			+ "t.used = false AND t.expiresAt > :now ")
-	int markAsUsed(@Param("token") String token, @Param("now") LocalDateTime now);
-	
+		
+	 /* @Modifying
+		  
+		  @Query("UPDATE OrderCancelToken t SET t.used = true, t.usedAt = :now WHERE t.token = :token AND"
+		  + "t.used = false AND t.expiresAt > :now ") int markAsUsed(@Param("token")
+		  String token, @Param("now") LocalDateTime now);
+		 */
 	
 	
 }

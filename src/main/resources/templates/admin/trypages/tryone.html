@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
+
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
@@ -19,7 +21,7 @@
     </tbody>
 </table>
 
-
+<h1 th:text="${userList}" > </h1>
 
 
 <script> 
@@ -30,8 +32,13 @@ let details = [];
 
 async function loadAllDetails() {
     const response = await fetch(`${fixedUrl}admin/try/user/list`);
-    details = await response.json();
-    renderUsers(details);               // pahila sabai dekhaune
+    if (!response.ok) {
+        console.error('Status:', response.status);
+        details = [];
+    } else {
+        details = await response.json();
+    }
+    renderUsers(details);
 }
 
 function renderUsers(users) {
@@ -54,12 +61,13 @@ function renderUsers(users) {
 
 keywordInput.addEventListener('input', function () {
     const keyword = keywordInput.value.trim().toLowerCase();
-    const filtered = details.filter(u =>
+    const filtered = (details || []).filter(u =>
         u.name.toLowerCase().includes(keyword) ||
         u.email.toLowerCase().includes(keyword)
     );
     renderUsers(filtered);
 });
+
 
 loadAllDetails();
 

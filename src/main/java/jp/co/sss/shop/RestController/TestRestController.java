@@ -26,7 +26,7 @@ public class TestRestController {
 	        this.service = service;
 	    }
 
-	    @GetMapping("/search")
+	    @GetMapping("/try/user/list")
 	    public ResponseEntity<?> search(@RequestParam String keyword, HttpSession session) {
 	        UserBean loginUser = (UserBean) session.getAttribute("user");
 	        if (loginUser == null || loginUser.getAuthority() > 1) {
