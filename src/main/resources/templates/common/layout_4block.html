@@ -28,6 +28,46 @@
 	<footer id="footerParent">
 		<div th:replace="~{common/footer :: layout-footer}"></div>
 	</footer>
+	<script>
+	console.log("list.html loaded");
+	const  keywordInput = document.getElementById('keyword');
+	const fixedUrl = "http://localhost:55000/shared_shop/";
+	let details = [];
+	async function loadAllDetails(){
+		const response = await fetch(`${fixedUrl}admin/users/list`);
+		if(response.ok){
+			details = await response.json();
+			
+		}else{
+			console.error('Status:', response.status);
+			
+		}
+		
+	}
+	
+	let testDetails = [
+		{name: "Ram", email:"saga" } 
+		]
+	
+	if(keywordInput){
+		
+		keywordInput.addEventListener('input', function () {
+		    const keyword = keywordInput.value.trim().toLowerCase();
+		    const filtered = (details || []).filter(u =>
+		        u.name.toLowerCase().includes(keyword) ||
+		        u.email.toLowerCase().includes(keyword)
+		    );
+		    console.log(" filter "+filtered);
+		});
+		
+		
+			
+		}else{
+			console.log("keywordInput not found");
+		}
+	
+	loadAllDetails();
+	</script>
 </body>
 </html>
 

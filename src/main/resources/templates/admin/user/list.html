@@ -15,6 +15,7 @@
 	
 	<form th:if="${registrable}" th:action="@{/admin/user/regist/input}" method="post" class="sign_up_form">
 		<input type="submit" value="会員新規登録" class="menu_button" />
+		<input id="keyword" placeholder="search">
 	</form>
 	
 	
@@ -81,6 +82,7 @@
 	<form th:action ="@{/admin/menu}"             > 
 	<input type="submit" value="Back" class="menu_button" />
 	</form>
+
 </body>
 
 </html>
