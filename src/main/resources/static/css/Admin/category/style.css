@@ -1,0 +1,94 @@
+@charset "UTF-8";
+
+/* ============================================================
+ * ADMIN CATEGORY pages (templates/admin/category/*.html)
+ * Sabai rule .ac bhitra matra lagchha.
+ * Color change garna tala ko variables change garne.
+ * ============================================================ */
+.ac {
+	--ac-accent: #ff6c49;
+	--ac-accent-soft: #fff1ed;
+	--ac-text: #1f2937;
+	--ac-muted: #6b7280;
+	--ac-border: #e5e7eb;
+	--ac-danger: #dc2626;
+
+	width: 100%;
+	padding: 8px 0 32px;
+	color: var(--ac-text);
+}
+
+.ac.ac-narrow { max-width: 620px; margin: 0 auto; }
+
+/* ---- Heading ---- */
+.ac .ac-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.ac .ac-title { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.ac .ac-sub { margin: 4px 0 0; color: var(--ac-muted); }
+
+/* ---- Card ---- */
+.ac .ac-card { background: #fff; border: 1px solid var(--ac-border); border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07); padding: 24px; margin-bottom: 16px; }
+.ac .ac-empty { text-align: center; color: var(--ac-muted); }
+
+/* ---- Buttons ---- */
+.ac .ac-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 18px; border: 1px solid var(--ac-border); border-radius: 8px; background: #fff; color: var(--ac-text); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.ac .ac-btn:hover { filter: brightness(0.95); }
+.ac .ac-btn-primary { background: var(--ac-accent); border-color: var(--ac-accent); color: #fff; }
+.ac .ac-btn-danger { background: var(--ac-danger); border-color: var(--ac-danger); color: #fff; }
+.ac .ac-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ac .ac-actions > .ac-btn,
+.ac .ac-actions > form { flex: 1; }
+.ac .ac-actions > form > .ac-btn { width: 100%; }
+
+/* ---- List table ---- */
+.ac .ac-table { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0 8px; background: transparent; }
+.ac .ac-table th { padding: 4px 14px; border: 0; background: transparent; color: var(--ac-muted); font-size: 12px; text-align: left; }
+.ac .ac-table td { padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid var(--ac-border); border-bottom: 1px solid var(--ac-border); text-align: left; }
+.ac .ac-table td:first-child { border-left: 1px solid var(--ac-border); border-radius: 10px 0 0 10px; }
+.ac .ac-table td:last-child { border-right: 1px solid var(--ac-border); border-radius: 0 10px 10px 0; }
+.ac .ac-table tr:hover td { background: var(--ac-accent-soft); }
+.ac .ac-link { color: var(--ac-accent); font-weight: 600; text-decoration: none; }
+.ac .ac-row-actions { display: flex; gap: 8px; }
+
+/* ---- Pagination ---- */
+.ac .paging { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0; }
+.ac .paging li { display: inline-flex; min-width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid var(--ac-border); border-radius: 8px; background: #fff; }
+.ac .paging li.active { background: var(--ac-accent); border-color: var(--ac-accent); color: #fff; }
+.ac .paging li.disabled { opacity: 0.4; }
+.ac .paging a { display: block; width: 100%; padding: 6px 8px; text-align: center; text-decoration: none; }
+
+/* ---- Detail / check rows ---- */
+.ac .ac-info { margin: 0; }
+.ac .ac-info > div { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--ac-border); }
+.ac .ac-info dt { color: var(--ac-muted); font-size: 13px; }
+.ac .ac-info dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+/* ---- Input form ---- */
+.ac form.ac-form { display: block; }
+.ac .ac-field { margin-bottom: 16px; }
+.ac .ac-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+.ac .ac-input { width: 100%; padding: 10px 12px; border: 1px solid var(--ac-border); border-radius: 8px; font: inherit; }
+.ac .ac-input:focus { outline: 2px solid var(--ac-accent); border-color: transparent; }
+.ac .ac-error { margin-bottom: 16px; padding: 12px 16px; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: var(--ac-danger); }
+
+/* ---- Complete ---- */
+.ac .ac-done { text-align: center; }
+.ac .ac-done-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 16px; border-radius: 50%; background: #dcfce7; color: #16a34a; font-size: 32px; }
+.ac .ac-done p { margin: 0 0 20px; font-size: 1.1rem; }
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+	.ac .ac-card { padding: 16px; }
+	.ac .ac-info > div { grid-template-columns: 1fr; gap: 4px; }
+	.ac .ac-table,
+	.ac .ac-table tbody,
+	.ac .ac-table tr,
+	.ac .ac-table td { display: block; width: 100%; }
+	.ac .ac-table tr.ac-th { display: none; }
+	.ac .ac-table tr { margin-bottom: 12px; }
+	.ac .ac-table td,
+	.ac .ac-table td:first-child,
+	.ac .ac-table td:last-child { border: 1px solid var(--ac-border); border-bottom: 0; border-radius: 0; }
+	.ac .ac-table td:first-child { border-radius: 10px 10px 0 0; }
+	.ac .ac-table td:last-child { border-bottom: 1px solid var(--ac-border); border-radius: 0 0 10px 10px; }
+	.ac .ac-table td::before { content: attr(data-label); display: block; color: var(--ac-muted); font-size: 11px; }
+}

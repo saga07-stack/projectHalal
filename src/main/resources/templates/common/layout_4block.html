@@ -32,12 +32,15 @@
 	console.log("list.html loaded");
 	const  keywordInput = document.getElementById('keyword');
 	const fixedUrl = "http://localhost:55000/shared_shop/";
+	const tbody = document.getElementById('userTableBody');
 	let details = [];
 	async function loadAllDetails(){
 		const response = await fetch(`${fixedUrl}admin/users/list`);
+		console.log("fetching data.....");
 		if(response.ok){
 			details = await response.json();
-			
+			console.log("details fetched:", details);
+			renderUsersFirst(details);
 		}else{
 			console.error('Status:', response.status);
 			
@@ -45,9 +48,23 @@
 		
 	}
 	
-	let testDetails = [
-		{name: "Ram", email:"saga" } 
-		]
+	
+	function renderUsersFirst(users){
+		tbody.innerHTML = "";
+		const pName = document.createElement('p');
+		const pEmail = document.createElement('p');
+		if(users.length === 0){
+			p.textContent = "Kehi bhetiyena";
+			return;
+		}
+		users.forEach(u=>{
+			pName.textContent = u.name;
+			pEmail.textContent = u.email;
+		});
+		
+		
+	}
+	
 	
 	if(keywordInput){
 		
@@ -56,8 +73,8 @@
 		    const filtered = (details || []).filter(u =>
 		        u.name.toLowerCase().includes(keyword) ||
 		        u.email.toLowerCase().includes(keyword)
+		    
 		    );
-		    console.log(" filter "+filtered);
 		});
 		
 		

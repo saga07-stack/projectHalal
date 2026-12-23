@@ -8,52 +8,65 @@
 	<script type="text/javascript" th:src="@{/js/common.js}"></script>
 </head>
 
-<body class="admin admin_menu">
-	<div class="admin_menu">
-		<dl class="admin_menu_list">
-			<dt class="title_area_no_shadow" th:text="#{admin.menu}"></dt>
-			<div class="link_are_containe">
-			<dd class="link_area">
-			<a th:href="@{/admin/user/list}" th:text="#{admin.menu.user.list}"></a>	</dd>
-			  <dd class="link_area"><a th:href="@{/admin/order/cancel/list}" >Cancel Request</a></dd>
-		
-			<dd class="link_area"><a th:href="@{/admin/try/list}" >Try Out</a></dd>
-			
-			<th:block th:if="${session.user.authority == 1}">
-				<dd id="counts" class="link_area"><a th:href="@{/admin/order/list}" th:text="#{admin.menu.order.list}"></a><span id="count_badge">0</span></dd>
-			
-				<dd  class="link_area"><a th:href="@{/admin/item/list}" th:text="#{admin.menu.item.list}"></a></dd>  
-				
-	
-				<dd class="link_area"><a th:href="@{/admin/category/list}" th:text="#{admin.menu.category.list}"></a></dd>
-				<dd class="link_area"><a th:href="@{/admin/expired/list}" th:text="#{admin.menu.Expired.list}"></a></dd>
-			  <dd class="link_area"><a th:href="@{/admin/order/cancel/list}" >Cancel Request</a></dd>
-			
-			</th:block>
+<body>
+	<!--/*
+	  SALES DASHBOARD - k change garna kata jane:
+	  - Sales ko hisab / kati din / top kati item : LoginController.java -> showAdminMenu()
+	  - Database bata kun data linay (query)     : OrderItemRepository.java
+	  - Title, card ko naam, order, thapghat      : yahi file
+	  - Color, size, design                       : stylesheet.css -> "SALES DASHBOARD"
+	  - Header ko drop-down menu                  : common/header.html
+	*/-->
+	<div class="dashboard">
+		<h2 class="dashboard-title">Sales Dashboard</h2>
+
+		<!--/* Cards: ${...} ko naam LoginController ko model.addAttribute sanga milnu parchha */-->
+		<div class="dashboard-cards">
+			<div class="dashboard-card">
+				<span>Today's Sales</span>
+				<strong th:text="|¥${#numbers.formatInteger(todaySales, 1, 'COMMA')}|"></strong>
 			</div>
-		</dl>
+			<div class="dashboard-card">
+				<span>This Month</span>
+				<strong th:text="|¥${#numbers.formatInteger(monthSales, 1, 'COMMA')}|"></strong>
+			</div>
+			<div class="dashboard-card">
+				<span>Total Sales</span>
+				<strong th:text="|¥${#numbers.formatInteger(totalSales, 1, 'COMMA')}|"></strong>
+			</div>
+			<div class="dashboard-card">
+				<span>Total Orders</span>
+				<strong th:text="${totalOrders}"></strong>
+			</div>
+			<div class="dashboard-card">
+				<span>Pending Orders</span>
+				<strong th:text="${pendingCount}"></strong>
+			</div>
+		</div>
+
+		<!--/* Graph: pachillo 7 din (din ko sankhya LoginController ko graphStart ma) */-->
+		<div class="dashboard-panel">
+			<h3>Last 7 Days</h3>
+			<div class="dashboard-row" th:each="day : ${dailySales}">
+				<span th:text="${day.key}"></span>
+				<div class="dashboard-bar"><div th:style="|width:${day.value * 100 / maxDaily}%|"></div></div>
+				<span th:text="|¥${#numbers.formatInteger(day.value, 1, 'COMMA')}|"></span>
+			</div>
+		</div>
+
+		<!--/* Top items: row[0] = item ko naam, row[1] = quantity */-->
+		<div class="dashboard-panel">
+			<h3>Top Selling Items</h3>
+			<table class="dashboard-table">
+				<tr><th>Item</th><th>Sold</th></tr>
+				<tr th:each="row : ${topItems}">
+					<td th:text="${row[0]}"></td>
+					<td th:text="${row[1]}"></td>
+				</tr>
+				<tr th:if="${#lists.isEmpty(topItems)}"><td colspan="2">No sales yet</td></tr>
+			</table>
+		</div>
 	</div>
-	
-	
-	<script type="text/javascript">
-	const FixedUrl = "http://localhost:55000/shared_shop/";
-
-const countBadge = document.getElementById('count_badge');
-
-fetch(`${FixedUrl}admin/list`)
-   .then(response => response.json())
-   .then(data => {
-	   console.log('Order count:', data.count);
-	   countBadge.textContent = data.count;
-   }).catch(error => {
-	   console.error('Error fetching order count:', error);
-   });
-   
-
-	
-	</script>
-	
-	
 </body>
 
 </html>

@@ -54,6 +54,43 @@
 		</form>
 	</div>
 
+	<!--/* Admin drop-down menu (admin matra dekhchha).
+	       Naya link thapna: kunai <ul class="admin-drop-list"> bhitra <li><a></a></li> thapne.
+	       Text change garna: messages.properties ko admin.menu.* change garne.
+	       Design change garna: stylesheet.css ko "ADMIN HEADER MENU" section. */-->
+	<nav th:if="${session.user != null and (session.user.authority == 0 or session.user.authority == 1)}" class="admin-nav">
+		<a th:href="@{/admin/menu}" class="admin-nav-btn">Dashboard</a>
+
+		<div class="admin-drop">
+			<button type="button" class="admin-nav-btn">Users ▾</button>
+			<ul class="admin-drop-list">
+				<li><a th:href="@{/admin/user/list}" th:text="#{admin.menu.user.list}"></a></li>
+			</ul>
+		</div>
+
+		<div class="admin-drop">
+			<button type="button" class="admin-nav-btn">
+				Orders ▾
+				<span th:if="${pendingCount != null and pendingCount > 0}" th:text="${pendingCount}" class="admin-nav-badge"></span>
+			</button>
+			<ul class="admin-drop-list">
+				<li th:if="${session.user.authority == 1}"><a th:href="@{/admin/order/list}" th:text="#{admin.menu.order.list}"></a></li>
+				<li><a th:href="@{/admin/order/cancel/list}">Cancel Request</a></li>
+			</ul>
+		</div>
+
+		<div class="admin-drop" th:if="${session.user.authority == 1}">
+			<button type="button" class="admin-nav-btn">Products ▾</button>
+			<ul class="admin-drop-list">
+				<li><a th:href="@{/admin/item/list}" th:text="#{admin.menu.item.list}"></a></li>
+				<li><a th:href="@{/admin/category/list}" th:text="#{admin.menu.category.list}"></a></li>
+				<li><a th:href="@{/admin/expired/list/all}" th:text="#{admin.menu.Expired.list}"></a></li>
+			</ul>
+		</div>
+
+		<a th:href="@{/admin/try/list}" class="admin-nav-btn">Try Out</a>
+	</nav>
+
 	<!-- Right: User Auth Links & Navigation Menu -->
 	<div class="header-right">
 		<!-- Navigation Menu -->

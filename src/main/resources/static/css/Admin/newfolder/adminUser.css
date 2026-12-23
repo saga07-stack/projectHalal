@@ -1,0 +1,98 @@
+@charset "UTF-8";
+
+/* ============================================================
+ * ADMIN USER pages (templates/admin/user/*.html)
+ * Sabai rule .au bhitra matra lagchha.
+ * Color change garna tala ko variables change garne.
+ * ============================================================ */
+.au {
+	--au-accent: #ff6c49;
+	--au-accent-soft: #fff1ed;
+	--au-text: #1f2937;
+	--au-muted: #6b7280;
+	--au-border: #e5e7eb;
+	--au-danger: #dc2626;
+
+	width: 100%;
+	padding: 8px 0 32px;
+	color: var(--au-text);
+}
+
+.au.au-narrow { max-width: 620px; margin: 0 auto; }
+
+/* ---- Heading ---- */
+.au .au-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.au .au-title { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.au .au-sub { margin: 4px 0 0; color: var(--au-muted); }
+
+/* ---- Card ---- */
+.au .au-card { background: #fff; border: 1px solid var(--au-border); border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07); padding: 24px; }
+
+/* ---- Buttons ---- */
+.au .au-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 8px 18px; border: 1px solid var(--au-border); border-radius: 8px; background: #fff; color: var(--au-text); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.au .au-btn:hover { filter: brightness(0.95); }
+.au .au-btn-primary { background: var(--au-accent); border-color: var(--au-accent); color: #fff; }
+.au .au-btn-danger { background: var(--au-danger); border-color: var(--au-danger); color: #fff; }
+.au .au-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.au .au-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.au .au-actions > .au-btn,
+.au .au-actions > form { flex: 1; }
+.au .au-actions > form > .au-btn { width: 100%; }
+
+/* ---- List: search + table ---- */
+.au .au-search { width: 100%; max-width: 320px; padding: 10px 16px; margin-bottom: 14px; border: 1px solid var(--au-border); border-radius: 999px; }
+.au .au-table { width: 100%; margin: 0; border: 0; border-collapse: separate; border-spacing: 0 8px; background: transparent; }
+.au .au-table th { padding: 4px 14px; border: 0; background: transparent; color: var(--au-muted); font-size: 12px; text-align: left; }
+.au .au-table td { padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid var(--au-border); border-bottom: 1px solid var(--au-border); text-align: left; }
+.au .au-table td:first-child { border-left: 1px solid var(--au-border); border-radius: 10px 0 0 10px; }
+.au .au-table td:last-child { border-right: 1px solid var(--au-border); border-radius: 0 10px 10px 0; }
+.au .au-table tr:hover td { background: var(--au-accent-soft); }
+.au .au-name { display: inline-flex; align-items: center; gap: 10px; color: var(--au-text); font-weight: 600; text-decoration: none; }
+.au .au-avatar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--au-accent); color: #fff; }
+.au .au-row-actions { display: flex; gap: 8px; }
+
+/* ---- Pagination ---- */
+.au .paging { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 18px 0; }
+.au .paging li { display: inline-flex; min-width: 34px; height: 34px; align-items: center; justify-content: center; border: 1px solid var(--au-border); border-radius: 8px; background: #fff; }
+.au .paging li.active { background: var(--au-accent); border-color: var(--au-accent); color: #fff; }
+.au .paging li.disabled { opacity: 0.4; }
+.au .paging a { display: block; width: 100%; padding: 6px 8px; text-align: center; text-decoration: none; }
+
+/* ---- Detail / check rows ---- */
+.au .au-info { margin: 0; }
+.au .au-info > div { display: grid; grid-template-columns: 160px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--au-border); }
+.au .au-info dt { color: var(--au-muted); font-size: 13px; }
+.au .au-info dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+
+/* ---- Input form ---- */
+.au form.au-form { display: block; }
+.au .au-field { margin-bottom: 16px; }
+.au .au-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; }
+.au .au-input { width: 100%; padding: 10px 12px; border: 1px solid var(--au-border); border-radius: 8px; font: inherit; }
+.au .au-input:focus { outline: 2px solid var(--au-accent); border-color: transparent; }
+.au .au-radio { display: flex; flex-wrap: wrap; gap: 16px; }
+.au .au-error { margin-bottom: 16px; padding: 12px 16px; border: 1px solid #fecaca; border-radius: 8px; background: #fef2f2; color: var(--au-danger); }
+
+/* ---- Complete ---- */
+.au .au-done { text-align: center; }
+.au .au-done-icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 16px; border-radius: 50%; background: #dcfce7; color: #16a34a; font-size: 32px; }
+.au .au-done p { margin: 0 0 20px; font-size: 1.1rem; }
+
+/* ---- Mobile ---- */
+@media (max-width: 600px) {
+	.au .au-card { padding: 16px; }
+	.au .au-search { max-width: 100%; }
+	.au .au-info > div { grid-template-columns: 1fr; gap: 4px; }
+	.au .au-table,
+	.au .au-table tbody,
+	.au .au-table tr,
+	.au .au-table td { display: block; width: 100%; }
+	.au .au-table tr:first-child { display: none; }
+	.au .au-table tr { margin-bottom: 12px; }
+	.au .au-table td,
+	.au .au-table td:first-child,
+	.au .au-table td:last-child { border: 1px solid var(--au-border); border-bottom: 0; border-radius: 0; }
+	.au .au-table td:first-child { border-radius: 10px 10px 0 0; }
+	.au .au-table td:last-child { border-bottom: 1px solid var(--au-border); border-radius: 0 0 10px 10px; }
+	.au .au-table td::before { content: attr(data-label); display: block; color: var(--au-muted); font-size: 11px; }
+}

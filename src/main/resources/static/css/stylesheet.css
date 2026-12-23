@@ -4553,3 +4553,36 @@ p.link_center {
 		align-items: center;
 	}
 }
+
+/* ============================================================================
+ * ADMIN HEADER MENU (drop-down) - color/size yaha change garne
+ * ============================================================================ */
+#header .admin-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+#header .admin-drop { position: relative; }
+#header .admin-nav-btn { display: inline-block; padding: 8px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--hdr-text); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+#header .admin-nav-btn:hover { background: var(--hdr-accent-soft); color: var(--hdr-accent-dark); }
+#header .admin-drop-list { display: none; position: absolute; top: 100%; left: 0; min-width: 200px; margin: 0; padding: 6px 0; background: #fff; border: 1px solid var(--hdr-border); border-radius: 8px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15); z-index: 600; }
+#header .admin-drop:hover .admin-drop-list,
+#header .admin-drop:focus-within .admin-drop-list { display: block; }
+#header .admin-drop-list a { display: block; padding: 8px 14px; color: var(--hdr-text); text-decoration: none; white-space: nowrap; }
+#header .admin-drop-list a:hover { background: var(--hdr-accent-soft); }
+#header .admin-nav-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 10px; background: #dc2626; color: #fff; font-size: 12px; }
+#header .admin-nav ~ .header-right { margin-left: auto; }
+
+/* ============================================================================
+ * SALES DASHBOARD (admin_menu.html)
+ * ============================================================================ */
+.dashboard { flex: 1 1 100%; width: 100%; }
+.dashboard-title { font-size: 1.6rem; font-weight: 700; text-align: center; margin-bottom: 16px; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.dashboard-card,
+.dashboard-panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+.dashboard-card { text-align: center; border-top: 4px solid #ff6c49; }
+.dashboard-card strong { display: block; margin-top: 6px; font-size: 1.4rem; }
+.dashboard-panel { margin-top: 16px; }
+.dashboard-panel h3 { font-weight: 700; margin-bottom: 10px; }
+.dashboard-row { display: grid; grid-template-columns: 90px 1fr 90px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+.dashboard-bar { height: 14px; background: #f1f5f9; border-radius: 7px; overflow: hidden; }
+.dashboard-bar div { height: 100%; background: #ff6c49; }
+.dashboard-table th,
+.dashboard-table td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
