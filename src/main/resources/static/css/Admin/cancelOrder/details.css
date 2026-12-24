@@ -2,7 +2,7 @@
 
 
   * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #222; }
+  body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 0; color: #222; }
   .container { max-width: 800px; margin: 0 auto; }
   .back { display: inline-block; margin-bottom: 14px; color: #1a73e8; text-decoration: none; }
   .back:hover { text-decoration: underline; }

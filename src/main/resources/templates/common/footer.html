@@ -4,9 +4,51 @@
 <meta charset="UTF-8" />
 </head>
 <body>
-	<small th:fragment="layout-footer" class="copyright">
-		<!--/* small要素は免責・著作権・ライセンス要件などを表す際に使用します。 */-->
-		Copyright(C) System Shared co., ltd, ALL Rights Reserved
-	</small>
+	<!--/*
+		FOOTER
+		- Link thapna: href="#" lai th:href="@{/timro/page}" le badalne.
+		- Address / phone / email sabai dummy ho, afno rakhne.
+		- Design: layout.css ko "SITE FOOTER" section.
+	*/-->
+	<div th:fragment="layout-footer" class="site-footer">
+		<div class="site-footer-grid">
+			<div>
+				<h3>Nepali Pasal</h3>
+				<p>Nepali ra Asian khana-samagri, tapaiko ghar samma.</p>
+			</div>
+
+			<div>
+				<h3>Shop</h3>
+				<ul>
+					<li><a href="#">All Items</a></li>
+					<li><a href="#">Categories</a></li>
+					<li><a href="#">Offers</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<h3>Help</h3>
+				<ul>
+					<li><a href="#">About Us</a></li>
+					<li><a href="#">FAQ</a></li>
+					<li><a href="#">Privacy Policy</a></li>
+					<li><a href="#">Terms of Service</a></li>
+				</ul>
+			</div>
+
+			<div>
+				<h3>Contact</h3>
+				<address>
+					〒000-0000<br>
+					Tokyo-to, Shinjuku-ku, Dummy 1-2-3<br>
+					TEL: <a href="tel:0300000000">03-0000-0000</a><br>
+					Email: <a href="mailto:info@example.com">info@example.com</a><br>
+					Open: 10:00 - 20:00
+				</address>
+			</div>
+		</div>
+
+		<small class="site-footer-copy">Copyright(C) System Shared co., ltd, ALL Rights Reserved</small>
+	</div>
 </body>
 </html>

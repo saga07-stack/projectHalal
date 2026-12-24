@@ -30,9 +30,12 @@
 	</footer>
 	<script>
 	console.log("list.html loaded");
-	const  keywordInput = document.getElementById('keyword');
+	const  keywordInput = document.getElementById('userKeyword');
 	const fixedUrl = "http://localhost:55000/shared_shop/";
 	const tbody = document.getElementById('userTableBody');
+	const testTr = document.getElementById('test');
+	const p = document.getElementById('p');
+	const tTH = document.getElementById('tTH');
 	let details = [];
 	async function loadAllDetails(){
 		const response = await fetch(`${fixedUrl}admin/users/list`);
@@ -50,18 +53,44 @@
 	
 	
 	function renderUsersFirst(users){
+		let headers =["ID", "Name", "Email"];
 		tbody.innerHTML = "";
-		const pName = document.createElement('p');
-		const pEmail = document.createElement('p');
+		tTH.innerHTML = "";
+	     p.textContent = "";
 		if(users.length === 0){
 			p.textContent = "Kehi bhetiyena";
 			return;
 		}
-		users.forEach(u=>{
-			pName.textContent = u.name;
-			pEmail.textContent = u.email;
-		});
+		for(const title of headers){
+			const th = document.createElement('th');
+			th.textContent = title;
+			tTH.appendChild(th);
 		
+		}
+		
+		for(const user of users){
+			const tr = document.createElement('tr');
+			for(const value of [user.id, user.name, user.email]){
+				const td = document.createElement('td');
+				td.textContent = value;
+				tr.appendChild(td);
+			}
+			tbody.appendChild(tr);
+		}
+		/* users.forEach(u=>{
+			
+			const tdID = document.createElement('td');
+			tdID.textContent = u.id;
+			const tdName = document.createElement('td');
+			tdName.textContent = u.name;
+			const tdEmail = document.createElement('td');
+			tdEmail.textContent = u.email;
+			testTr.appendChild(tdID);
+			testTr.appendChild(tdName);
+			testTr.appendChild(tdEmail);
+			
+		});
+		 */
 		
 	}
 	
@@ -70,11 +99,14 @@
 		
 		keywordInput.addEventListener('input', function () {
 		    const keyword = keywordInput.value.trim().toLowerCase();
+		    console.log("keyword:", keyword);
 		    const filtered = (details || []).filter(u =>
 		        u.name.toLowerCase().includes(keyword) ||
-		        u.email.toLowerCase().includes(keyword)
+		        u.email.toLowerCase().includes(keyword) ||
+		        u.id.toString().includes(keyword)
 		    
 		    );
+		    renderUsersFirst(filtered);
 		});
 		
 		

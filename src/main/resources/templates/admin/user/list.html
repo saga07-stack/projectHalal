@@ -18,21 +18,29 @@
 			</form>
 		</div>
 
-		<input id="keyword" class="au-search" placeholder="search">
+		<input id="userKeyword" class="au-search" placeholder="search">
 
 		<!--/* 追加登録不可メッセージ */-->
 		<div class="au-error" th:unless="${registrable}">
 			<span th:text="#{msg.cannot.regist(#{user})}"></span>
 		</div>
-
-		<table class="au-table" th:if="!${#lists.isEmpty(users)}">
-			<tr>
+         <p id="p"> </p>
+<!--          <table id="userTableBody">
+         <tr id="tTH" > </tr>
+         <tr id="test" > 
+         
+         </tr>
+                  
+         </table> -->
+         
+		<table  class="au-table" id="userTableBody" th:if="!${#lists.isEmpty(users)}">
+			<tr id="tTH" >
 				<th>[[#{data.id}]]</th>
 				<th>[[#{userForm.name}]]</th>
 				<th>[[#{userForm.email}]]</th>
 				<th>[[#{data.operate}]]</th>
 			</tr>
-			<tr th:each="user: ${users}">
+			<tr id="test" th:each="user: ${users}">
 				<td th:attr="data-label=#{data.id}" th:text="${user.id}"></td>
 				<td th:attr="data-label=#{userForm.name}">
 					<a class="au-name" th:href="@{/admin/user/detail/{id}(id=${user.id})}">
@@ -84,7 +92,9 @@
 		<a th:href="@{/admin/menu}" class="au-btn">Back</a>
 
 		<!--/* layout_4block ko script le yo id khojchha, nahataune */-->
-		<div id="userTableBody"></div>
+		<div id="userTableBody">
+		
+		</div>
 	</div>
 </body>
 </html>
