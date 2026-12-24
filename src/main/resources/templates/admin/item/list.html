@@ -8,101 +8,93 @@
 </head>
 
 <body class="admin item_list_admin">
-<div class="item_list_admin">
-	<h2 th:class="title" th:text="#{item}+#{title.list}"></h2>
-		<!-- /*追加登録不可メッセージ */-->
-	<ul class="error_message" th:unless="${registrable}">
-	<br/>
-		<li class="error_msg">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/item/style.css}" />
+
+	<div class="ai">
+		<div class="ai-head">
+			<h2 class="ai-title" th:text="#{item}+#{title.list}"></h2>
+			<form th:if="${registrable}" th:action="@{/admin/item/regist/input}" method="post">
+				<button type="submit" class="ai-btn ai-btn-primary">＋ 商品新規登録</button>
+			</form>
+		</div>
+
+		<!--/* 追加登録不可メッセージ */-->
+		<div class="ai-error" th:unless="${registrable}">
 			<span th:text="#{msg.admin.cannot.regist(#{item})}"></span>
-		</li>
-	</ul>
-	<!--/* 登録なしメッセージ */-->
-	<div th:if="${#lists.isEmpty(items)}">
-		<p th:text="#{msg.admin.list.none(#{item})}"></p>
+		</div>
+
+		<div class="ai-search">
+			<form th:action="@{/admin/item/search}" method="get" id="searchForm">
+				<input type="text" id="searchInput" name="keyword" placeholder="Search item...">
+				<input type="submit" value="search" id="searchBtn" class="ai-btn">
+			</form>
+		</div>
+		<div id="searchResult"></div>
+
+		<!--/* 登録なしメッセージ */-->
+		<div class="ai-card ai-empty" th:if="${#lists.isEmpty(items)}">
+			<p th:text="#{msg.admin.list.none(#{item})}"></p>
+		</div>
+
+		<table class="ai-table" th:if="!${#lists.isEmpty(items)}">
+			<tr class="ai-th">
+				<th>[[#{data.id}]]</th>
+				<th>[[#{itemForm.image}]]</th>
+				<th>[[#{itemForm.name}]]</th>
+				<th>[[#{itemForm.price}]]</th>
+				<th>[[#{data.category}]]</th>
+				<th>[[#{data.operate}]]</th>
+			</tr>
+			<tr th:each="item: ${items}">
+				<td th:attr="data-label=#{data.id}" th:text="${item.id}"></td>
+				<td th:attr="data-label=#{itemForm.image}">
+					<img class="ai-thumb" alt="" th:src="${item.image != null} ? @{/images/{image}(image=${item.image})} : @{/images/common/no_image.jpg}" />
+				</td>
+				<td th:attr="data-label=#{itemForm.name}">
+					<a class="ai-link" th:href="@{/admin/item/detail/{id}(id=${item.id})}" th:text="${item.name}"></a>
+				</td>
+				<td th:attr="data-label=#{itemForm.price}" th:text="${item.price}"></td>
+				<td th:attr="data-label=#{data.category}" th:text="${item.category.name}"></td>
+				<td th:attr="data-label=#{data.operate}">
+					<div class="ai-row-actions">
+						<form th:action="@{/admin/item/update/input/{id}(id=${item.id})}" method="post">
+							<button type="submit" class="ai-btn">変更</button>
+						</form>
+						<form th:action="@{/admin/item/delete/check/{id}(id=${item.id})}" method="post">
+							<button type="submit" class="ai-btn ai-btn-danger delete">削除</button>
+						</form>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+		<!--/* 3 ota page number matra dekhaune: 1-3, 3-5, 5-7 ... */-->
+		<ul class="paging" th:if="!${#lists.isEmpty(items)}"
+			th:with="block=${pages.number / 2 * 2}, maxStart=${pages.totalPages > 3 ? pages.totalPages - 3 : 0},
+				start=${block < maxStart ? block : maxStart}, end=${pages.totalPages > start + 3 ? start + 2 : pages.totalPages - 1}">
+			<li th:class="${pages.first} ? 'disabled':''">
+				<span th:if="${pages.first}">&lt;&lt;</span>
+				<a th:if="${not pages.first}" th:href="@{${url}(page=0)}">&lt;&lt;</a>
+			</li>
+			<li th:class="${pages.first} ? 'disabled':''">
+				<span th:if="${pages.first}">&lt;</span>
+				<a th:if="${not pages.first}" th:href="@{${url}(page=${pages.number - 1})}">&lt;</a>
+			</li>
+			<li th:each="i : ${#numbers.sequence(start, end)}" th:class="${i == pages.number} ? 'active' : ''">
+				<span th:if="${i == pages.number}" th:text="${i + 1}">1</span>
+				<a th:if="${i != pages.number}" th:href="@{${url}(page=${i})}" th:text="${i + 1}">1</a>
+			</li>
+			<li th:class="${pages.last} ? 'disabled':''">
+				<span th:if="${pages.last}">&gt;</span>
+				<a th:if="${not pages.last}" th:href="@{${url}(page=${pages.number + 1})}">&gt;</a>
+			</li>
+			<li th:class="${pages.last} ? 'disabled':''">
+				<span th:if="${pages.last}">&gt;&gt;</span>
+				<a th:if="${not pages.last}" th:href="@{${url}(page=${pages.totalPages - 1})}">&gt;&gt;</a>
+			</li>
+		</ul>
+
+		<a th:href="@{/admin/menu}" class="ai-btn">Back</a>
 	</div>
-	<div class="search-box">
-	<form th:action="@{/admin/item/search}" method="get" id="searchForm">  
-    <input type="text" id="searchInput" th:name ="keyword" placeholder="Search item...">
-    <input type="submit" th:value="search" id="searchBtn">
-    </form>
-  
-</div>
-
-<div id="searchResult"></div>
-	<form th:action="@{/admin/item/regist/input}" method="post" class="sign_up_form">
-		<input type="submit" value="商品新規登録" class="menu_button" th:if="${registrable}" />
-	</form>
-
-	<!--/* 一覧表示 */-->
-	<div class="item_list_table">
-	<table class="list_table item_list" th:if="!${#lists.isEmpty(items)}">
-		<tbody>
-		<tr>
-			<th>[[#{data.id}]]</th>
-			<th>[[#{itemForm.image}]]</th>
-			<th>[[#{itemForm.name}]]</th>
-			<th>[[#{itemForm.price}]]</th>
-			<th>[[#{data.category}]]</th>
-			<th>[[#{data.operate}]]</th>
-		</tr>
-		<!--/* 商品情報 */-->
-		<tr th:each="item: ${items}">
-			<td th:text="${item.id}"></td>
-			<td>
-			<img th:if="${item.image != null}" th:src="@{/images/{image}(image=${item.image})}" style="max-width: 20%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);" />
-						<img th:if="${item.image == null}" th:src="@{/images/common/no_image.jpg}" style="max-width: 20%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);" />						
-			  </td>
-			<td><a th:href="@{/admin/item/detail/{id}(id=${item.id})}" th:text="${item.name}"></a></td>
-			<td th:text="${item.price}"></td>
-			<td th:text="${item.category.name}"></td>
-			<td>
-				<form th:action="@{/admin/item/update/input/{id}(id=${item.id})}" method="post">
-					<input type="submit" value="変更" />
-				</form>
-				<form th:action="@{/admin/item/delete/check/{id}(id=${item.id})}" method="post">
-					<input type="submit" value="削除" class="delete" />
-				</form>
-			</td>
-		</tr>
-		</tbody>
-	</table>
-	</div>
-	<!--/* ページング */-->
-	<ul class="paging" th:if="!${#lists.isEmpty(items)}">
-		<!-- 先頭のページリンク表示処理 --> 
-		<!--1ページ目の場合はクラスの名前をdisabledに設定-->
-		<li th:class="${pages.first} ? 'disabled':''">
-			<!--1ページ目の場合は<<を表示-->
-			<span th:if="${pages.first}">&lt;&lt;</span>
-			<!-- 1ページ目ではない場合、１ページ目のリンクを表示-->
-			<a th:if="${not pages.first}" th:href="@{${url}(page=0)}">&lt;&lt;</a>
-		</li>
-		<!--ページ番号指定のリンク表示処理--> 
-		<!-- #numbersのsequence()メソッドを使用して配列を作成し、被繰り返し変数として利用 -->
-		<li th:each='i : ${#numbers.sequence(0, pages.totalPages-1)}' th:class="(${i}==${pages.number})? 'active' : ''">
-			<span th:if='${i}==${pages.number}' th:text='${i+1}'>1</span>
-			<a th:if='${i}!=${pages.number}' th:href="@{${url}(page=${i})}">
-				<span th:text='${i+1}'>1</span>
-			</a>
-		</li>
-		<!-- 末尾ページのリンク --> 
-		<!--1ページ目の場合はクラスの名前をdisabledに設定--> 
-		<li th:class="${pages.last} ? 'disabled':''">
-			<!--末尾のページの場合は>>を表示-->
-			<span th:if="${pages.last}">&gt;&gt;</span>
-			<!-- 末尾ページではない場合、末尾ページへのリンクを表示-->
-			<a th:if="${not pages.last}" th:href="@{${url}(page=(${pages.totalPages}-1))}">&gt;&gt;</a>
-		</li>
-	</ul>
-
-</div>
-
-	<form th:action ="@{/admin/menu}" > 
-	<input type="submit" value="Back" class="menu_button" />
-	</form>
-<script >
-
-</script>
 </body>
 </html>

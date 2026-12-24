@@ -111,6 +111,7 @@ public class URLCheck {
 				|| requestURL.indexOf("admin/order/cancel/approve") != -1
 				|| requestURL.indexOf("admin/order/cancel/reject") != -1
 				|| requestURL.indexOf("admin/try/user/list") != -1
+						|| requestURL.indexOf("admin/users/list") != -1
 				|| requestURL.indexOf("admin/try/list") != -1
 				|| requestURL.indexOf("admin/expired/list/all") != -1 || requestURL.indexOf("admin/notification") != -1
 				|| requestURL.endsWith("/logout")) {

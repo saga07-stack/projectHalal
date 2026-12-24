@@ -5,56 +5,30 @@
 <head>
 	<meta charset="UTF-8" />
 	<title th:text="#{admin.menu}+' | '+ #{shop.title}"> </title>
-	<script type="text/javascript" th:src="@{/js/common.js}"></script>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/order/style.css}" />
+</head>
 <body>
-<!-- <div id="userDetailsArea" > 
-<h1> Delivery Address Details  </h1>
+	<div class="ao ao-narrow">
+		<div class="ao-head">
+			<h2 class="ao-title">Edit Order</h2>
+		</div>
 
-<table> 
-
-<tr>
-<th> Name </th>
-<th> Address </th>
-<th> Payment Method </th>
-<th> Postal Code </th>
-<th> Phone Number </th>
-
-
-</tr>
-<tr th:object="${order}" >
-<td  th:text ="${order.name}" > </td>
-<td  th:text ="${order.address}" > </td>
-<td  th:text ="${order.payMethod}" > </td>
-<td  th:text ="${order.postalCode}" > </td>
-<td  th:text ="${order.phoneNumber}" > </td>
-
-
-
-</tr>
-
-</table>
-
-
-
-</div>
- -->
-
-<div id="orderDetailsInputArea" >  
-<h1>Order Details Input Area </h1>
-
-</div>
-
-<form th:object="${orderInquiriesForm}" th:action="@{/admin/order/edit/success}" method="post">
-    <span>Inquiry Code</span>     <input type="text" name="inquiryCode" th:value="*{inquiryCode}">
-    <span>Customer Name</span>    <input  type="text" th:field="*{customerName}" readonly >
-    <span>Customer Phone</span>   <input type="text" th:field="*{customerPhone}" readonly>
-    <span>Customer Address</span> <input type="text" th:field="*{customerAddress}" readonly >
-   <!--  <span>Sent By</span>          <input type="number" th:field="*{sentBy}"> -->
-    <span>Sent At</span>          <input type="date" th:field="*{sentAt}" readonly>
-    <span>Expire At</span>        <input type="date" th:field="*{expiresAt}" readonly>
-    <span>Use Flag</span>         <input type="text" th:field="*{usedFlag}" readonly>
-    <input type="submit" value="Submit">
-</form>
-
+		<div class="ao-card">
+			<h3>Order Details Input Area</h3>
+			<form class="ao-form" th:object="${orderInquiriesForm}" th:action="@{/admin/order/edit/success}" method="post">
+				<label class="ao-field"><span>Inquiry Code</span><input type="text" class="ao-input" name="inquiryCode" th:value="*{inquiryCode}"></label>
+				<label class="ao-field"><span>Customer Name</span><input type="text" class="ao-input" th:field="*{customerName}" readonly></label>
+				<label class="ao-field"><span>Customer Phone</span><input type="text" class="ao-input" th:field="*{customerPhone}" readonly></label>
+				<label class="ao-field"><span>Customer Address</span><input type="text" class="ao-input" th:field="*{customerAddress}" readonly></label>
+				<label class="ao-field"><span>Sent At</span><input type="date" class="ao-input" th:field="*{sentAt}" readonly></label>
+				<label class="ao-field"><span>Expire At</span><input type="date" class="ao-input" th:field="*{expiresAt}" readonly></label>
+				<label class="ao-field"><span>Use Flag</span><input type="text" class="ao-input" th:field="*{usedFlag}" readonly></label>
+				<div class="ao-actions">
+					<a th:href="@{/admin/order/list}" class="ao-btn">戻る</a>
+					<button type="submit" class="ao-btn ao-btn-primary">Submit</button>
+				</div>
+			</form>
+		</div>
+	</div>
 </body>
 </html>

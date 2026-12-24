@@ -5,39 +5,33 @@
 <head>
 	<meta charset="UTF-8" />
 	<title th:text="#{admin.menu}+' | '+ #{shop.title}"> </title>
-	<script type="text/javascript" th:src="@{/js/common.js}"></script>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/order/style.css}" />
+</head>
 <body>
-<div id="processingDetailsArea" >
-hello
+	<div class="ao ao-narrow">
+		<div class="ao-head">
+			<h2 class="ao-title">Confirm Order Details</h2>
+		</div>
 
-<form th:action="@{/admin/order/process/success}" method="post" > 
-<table  >
-<tr >
-<th> Inquiry Code </th>
-<th> Customer Name </th>
-<th> Customer Phone </th>
-<th> Customer Address </th>
-<th> Sent By </th>
-<th> Sent At </th>
-<th> Expire At </th>
-<th> Use Flag </th>
+		<div class="ao-card" th:object="${orderInquiriesForm}">
+			<dl class="ao-info">
+				<div><dt>Inquiry Code</dt><dd th:text="*{inquiryCode}"></dd></div>
+				<div><dt>Customer Name</dt><dd th:text="*{customerName}"></dd></div>
+				<div><dt>Customer Phone</dt><dd th:text="*{customerPhone}"></dd></div>
+				<div><dt>Customer Address</dt><dd th:text="*{customerAddress}"></dd></div>
+				<div><dt>Sent By</dt><dd th:text="*{sentBy}"></dd></div>
+				<div><dt>Sent At</dt><dd th:text="*{sentAt}"></dd></div>
+				<div><dt>Expire At</dt><dd th:text="*{expiresAt}"></dd></div>
+				<div><dt>Use Flag</dt><dd th:text="*{usedFlag}"></dd></div>
+			</dl>
 
-
-<td th:text="*{customerName}" >  </td>
-<td th:text="*{customerPhone}" >  </td><!--  -->
-<td th:text="*{customerAddress}"></td>
-<td th:text="*{sentBy}" > </td>
-<td th:text="*{sentAt}" > </td>		
-<td th:text="*{usedFlag}" > </td>
-<td th:text="*{expiresAt}" > </td>				
-</tr>
-
-
-</table>
-<input type="submit" value="Submit" > </input>
-</form>
-</div>
-
-
+			<div class="ao-actions">
+				<a th:href="@{/admin/order/orderProcess}" class="ao-btn">戻る</a>
+				<form th:action="@{/admin/order/process/success}" method="post">
+					<button type="submit" class="ao-btn ao-btn-primary">Submit</button>
+				</form>
+			</div>
+		</div>
+	</div>
 </body>
 </html>

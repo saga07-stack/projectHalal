@@ -5,86 +5,74 @@
 <head>
 	<title th:text="#{user}+#{title.update.input}+' | '+ #{shop.title}"> </title>
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
 
-<body th:object="${userForm}" class="admin user_update_input_admin">
-	<div class="form-container admin-form">
-		<div class="form-card admin">
-			<div class="form-header with-border">
-				<h2 class="form-title" th:text="#{user}+#{title.update.input}"></h2>
-				<p class="form-subtitle" th:text="#{msg.update.input}"></p>
-			</div>
+<body class="admin user_update_input_admin">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/newfolder/adminUser.css}" />
 
-			<div class="user_info_form_area" th:object="${userForm}">
-				<form th:action="@{/admin/user/update/check}" method="post" class="user_info_form">
-					<th:block th:if="${#fields.hasErrors()}">
-						<div class="error-container">
-							<ul class="error-list">
-								<li th:each="err:${#fields.detailedErrors()}" th:text="${err.message}"></li>
-							</ul>
-						</div>
+	<div class="au au-narrow">
+		<div class="au-head">
+			<div>
+				<h2 class="au-title" th:text="#{user}+#{title.update.input}"></h2>
+				<p class="au-sub" th:text="#{msg.update.input}"></p>
+			</div>
+		</div>
+
+		<div class="au-card">
+			<form th:action="@{/admin/user/update/check}" method="post" class="au-form" th:object="${userForm}">
+				<ul class="au-error" th:if="${#fields.hasErrors()}">
+					<li th:each="err:${#fields.detailedErrors()}" th:text="${err.message}"></li>
+				</ul>
+
+				<div class="au-field">
+					<label class="au-label" for="email">[[#{userForm.email}]]</label>
+					<input type="text" th:field="*{email}" class="au-input" />
+				</div>
+				<div class="au-field">
+					<label class="au-label" for="password">[[#{userForm.password}]]</label>
+					<input type="password" th:field="*{password}" class="au-input" />
+				</div>
+				<div class="au-field">
+					<label class="au-label" for="name">[[#{userForm.name}]]</label>
+					<input type="text" th:field="*{name}" class="au-input" />
+				</div>
+				<div class="au-field">
+					<label class="au-label" for="postalCode">[[#{userForm.postalCode}]]</label>
+					<input type="text" th:field="*{postalCode}" class="au-input" />
+				</div>
+				<div class="au-field">
+					<label class="au-label" for="address">[[#{userForm.address}]]</label>
+					<textarea rows="4" th:field="*{address}" class="au-input"></textarea>
+				</div>
+				<div class="au-field">
+					<label class="au-label" for="phoneNumber">[[#{userForm.phoneNumber}]]</label>
+					<input type="text" th:field="*{phoneNumber}" class="au-input" />
+				</div>
+
+				<div class="au-field" th:if="${session.user.authority == 0 or session.user.authority == 1}">
+					<span class="au-label">[[#{data.authority}]]</span>
+					<div th:if="${session.user.authority == 0 and session.user.id!=userForm.id}" class="au-radio">
+						<label><input type="radio" name="authority" value="0" th:checked="*{authority == 0}" />[[#{auth.system.str}]]</label>
+						<label><input type="radio" name="authority" value="1" th:checked="*{authority == 1}" />[[#{auth.admin.str}]]</label>
+						<label><input type="radio" name="authority" value="2" th:checked="*{authority == 2}" />[[#{auth.client.str}]]</label>
+					</div>
+					<th:block th:if="${session.user.authority == 1 or session.user.id==userForm.id}">
+						<th:block th:switch="*{authority}">
+							<span th:case="0">[[#{auth.system.str}]]</span>
+							<span th:case="1">[[#{auth.admin.str}]]</span>
+							<span th:case="2">[[#{auth.client.str}]]</span>
+						</th:block>
 					</th:block>
+				</div>
 
-					<div class="input-list">
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.email}]]</label>
-							<input type="text" th:field="*{email}" class="form-input" />
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.password}]]</label>
-							<input type="password" th:field="*{password}" class="form-input" />
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.name}]]</label>
-							<input type="text" th:field="*{name}" class="form-input" />
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.postalCode}]]</label>
-							<input type="text" th:field="*{postalCode}" class="form-input" />
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.address}]]</label>
-							<textarea rows="6" th:field="*{address}" class="form-textarea"></textarea>
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.phoneNumber}]]</label>
-							<input type="text" th:field="*{phoneNumber}" class="form-input" />
-						</div>
+				<input type="hidden" th:field="*{id}" />
 
-						<div class="form-group" th:if="${session.user.authority == 0 or session.user.authority == 1}">
-							<label class="form-label">[[#{data.authority}]]</label>
-							<div th:if="${session.user.authority == 0 and session.user.id!=userForm.id}" class="form-radio">
-								<label>
-									<input type="radio" name="authority" value="0" th:checked="*{authority == 0}" />[[#{auth.system.str}]]
-								</label>
-								<label>
-									<input type="radio" name="authority" value="1" th:checked="*{authority == 1}" />[[#{auth.admin.str}]]
-								</label>
-								<label>
-									<input type="radio" name="authority" value="2" th:checked="*{authority == 2}" />[[#{auth.client.str}]]
-								</label>
-							</div>
-							<th:block th:if="${session.user.authority == 1 or session.user.id==userForm.id}">
-								<th:block th:switch="*{authority}">
-									<span class="form-help-text" th:case="0">[[#{auth.system.str}]]</span>
-									<span class="form-help-text" th:case="1">[[#{auth.admin.str}]]</span>
-									<span class="form-help-text" th:case="2">[[#{auth.client.str}]]</span>
-								</th:block>
-							</th:block>
-						</div>
-					</div>
-
-					<input type="hidden" th:field="*{id}" />
-
-					<div class="form-actions two-buttons">
-						<button type="submit" class="btn btn-primary send_button">確認</button>
-						<a th:href="@{/admin/user/detail/{id}(id=*{id})}" class="btn btn-secondary back_button">戻る</a>
-					</div>
-				</form>
-			</div>
+				<div class="au-actions">
+					<a th:href="@{/admin/user/detail/{id}(id=*{id})}" class="au-btn">戻る</a>
+					<button type="submit" class="au-btn au-btn-primary">確認</button>
+				</div>
+			</form>
 		</div>
 	</div>
 </body>
-
 </html>

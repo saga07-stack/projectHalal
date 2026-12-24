@@ -120,7 +120,7 @@ public class AdminOrderShowController {
 		// 合計金額を算出
 		int total = priceCalc.orderItemBeanPriceTotalUseSubtotal(orderItemBeanList);
         Boolean hasStatus = false;  
-		if(order.getStatus().equals("out for delivery")) {
+		if(order != null && order.getStatus().equals("out for delivery")) {
 			hasStatus = true;
         	  model.addAttribute("hasStatus", hasStatus);
           }

@@ -5,63 +5,37 @@
 <head>
 	<title th:text="#{user}+#{title.detail}+' | '+ #{shop.title}"> </title>
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
 
 <body class="admin user_detail_admin">
-	<div class="form-container admin-form">
-		<div class="form-card admin">
-			<div class="form-header with-border">
-				<h2 class="form-title" th:text="#{user}+#{title.detail}"></h2>
-				<p class="form-subtitle">User Details</p>
-			</div>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/newfolder/adminUser.css}" />
 
-			<div class="info_form_area" th:object="${userBean}">
-				<div class="detail_area">
-					<div class="input-list">
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.email}]]</label>
-							<span class="form-help-text" th:text="*{email}"></span>
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.name}]]</label>
-							<span class="form-help-text" th:text="*{name}"></span>
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.postalCode}]]</label>
-							<span class="form-help-text" th:text="*{postalCode}"></span>
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.address}]]</label>
-							<span class="form-help-text" style="display: block; white-space: pre-wrap;" th:text="*{address}"></span>
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{userForm.phoneNumber}]]</label>
-							<span class="form-help-text" th:text="*{phoneNumber}"></span>
-						</div>
-						<div class="form-group">
-							<label class="form-label">[[#{data.authority}]]</label>
-							<span class="form-help-text" th:switch="*{authority}">
-								<span th:case="0">[[#{auth.system.str}]]</span>
-								<span th:case="1">[[#{auth.admin.str}]]</span>
-								<span th:case="2">[[#{auth.client.str}]]</span>
-							</span>
-						</div>
-					</div>
-				</div>
+	<div class="au au-narrow">
+		<div class="au-head">
+			<h2 class="au-title" th:text="#{user}+#{title.detail}"></h2>
+		</div>
 
-				<div class="form-actions" style="margin-top: var(--spacing-lg);">
-					<div style="display: flex; gap: var(--spacing-md); width: 100%;">
-						<a th:href="@{/admin/user/list}" class="btn btn-secondary back_button" style="flex: 1;">戻る</a>
-						<a th:href="@{/admin/user/update/input/{id}(id=*{id})}" class="btn btn-primary" style="flex: 1;">変更</a>
-						<form th:action="@{/admin/user/delete/check/{id}(id=*{id})}" method="post" style="flex: 1; margin: 0;">
-							<button type="submit" class="btn btn-danger delete" style="width: 100%;" th:disabled="${userBean.id==session.user.id}">削除</button>
-						</form>
-					</div>
+		<div class="au-card" th:object="${userBean}">
+			<dl class="au-info">
+				<div><dt>[[#{userForm.email}]]</dt><dd th:text="*{email}"></dd></div>
+				<div><dt>[[#{userForm.name}]]</dt><dd th:text="*{name}"></dd></div>
+				<div><dt>[[#{userForm.postalCode}]]</dt><dd th:text="*{postalCode}"></dd></div>
+				<div><dt>[[#{userForm.address}]]</dt><dd th:text="*{address}"></dd></div>
+				<div><dt>[[#{userForm.phoneNumber}]]</dt><dd th:text="*{phoneNumber}"></dd></div>
+				<div>
+					<dt>[[#{data.authority}]]</dt>
+					<dd th:switch="*{authority}"><span th:case="0">[[#{auth.system.str}]]</span><span th:case="1">[[#{auth.admin.str}]]</span><span th:case="2">[[#{auth.client.str}]]</span></dd>
 				</div>
+			</dl>
+
+			<div class="au-actions">
+				<a th:href="@{/admin/user/list}" class="au-btn">戻る</a>
+				<a th:href="@{/admin/user/update/input/{id}(id=*{id})}" class="au-btn au-btn-primary">変更</a>
+				<form th:action="@{/admin/user/delete/check/{id}(id=*{id})}" method="post">
+					<button type="submit" class="au-btn au-btn-danger delete" th:disabled="${userBean.id==session.user.id}">削除</button>
+				</form>
 			</div>
 		</div>
 	</div>
 </body>
-
 </html>

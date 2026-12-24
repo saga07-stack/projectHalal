@@ -8,47 +8,35 @@
 </head>
 
 <body class="admin item_regist_check">
-	<h2 th:class="title" th:text="#{item}+#{title.input.check}"></h2>
-	<p th:class="check_message" th:text="#{msg.regist.check}"></p>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/item/style.css}" />
 
-	<div class="user_info_form_area">
-		<ul class="input_list" th:object="${itemForm}">
-			<li>
-				<span class="input_title">[[#{itemForm.name}]]</span>
-				<span class="input_value" th:text="*{name}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{itemForm.price}]]</span>
-				<span class="input_value" th:text="*{price}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{data.category}]]</span>
-				<span class="input_value" th:text="*{categoryName}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{itemForm.stock}]]</span>
-				<span class="input_value" th:text="*{stock}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{itemForm.description}]]</span>
-				<span class="input_value" th:text="*{description}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{data.item.image}]]</span>
-				<span class="input_value">
-					<img th:if="*{image != null}" th:src="@{/images/{itemFileName}(itemFileName=*{image})}"></img>
-					<img th:if="*{image == null}"th:src="@{/images/common/no_image.jpg}"></img>
-				</span>
-			</li>
-		</ul>
+	<div class="ai ai-narrow">
+		<div class="ai-head">
+			<div>
+				<h2 class="ai-title" th:text="#{item}+#{title.input.check}"></h2>
+				<p class="ai-sub" th:text="#{msg.regist.check}"></p>
+			</div>
+		</div>
 
-		<form th:action="@{/admin/item/regist/complete}" method="post" class="user_info_form">
-			<input type="submit" value="登録" class="send_button" />
-		</form>
-		<form th:action="@{/admin/item/regist/input}" method="post">
-			<input type="submit" value="戻る" class="back_button" />
-		</form>
+		<div class="ai-card" th:object="${itemForm}">
+			<img class="ai-photo" alt="" th:src="*{image != null} ? @{/images/{image}(image=*{image})} : @{/images/common/no_image.jpg}" />
+			<dl class="ai-info">
+				<div><dt>[[#{itemForm.name}]]</dt><dd th:text="*{name}"></dd></div>
+				<div><dt>[[#{itemForm.price}]]</dt><dd th:text="*{price}"></dd></div>
+				<div><dt>[[#{data.category}]]</dt><dd th:text="*{categoryName}"></dd></div>
+				<div><dt>[[#{itemForm.stock}]]</dt><dd th:text="*{stock}"></dd></div>
+				<div><dt>[[#{itemForm.description}]]</dt><dd th:text="*{description}"></dd></div>
+			</dl>
+
+			<div class="ai-actions">
+				<form th:action="@{/admin/item/regist/input}" method="post">
+					<button type="submit" class="ai-btn">戻る</button>
+				</form>
+				<form th:action="@{/admin/item/regist/complete}" method="post">
+					<button type="submit" class="ai-btn ai-btn-primary">登録</button>
+				</form>
+			</div>
+		</div>
 	</div>
 </body>
-
 </html>

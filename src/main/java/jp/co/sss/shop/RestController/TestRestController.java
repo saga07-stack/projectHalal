@@ -19,20 +19,25 @@ import jp.co.sss.shop.service.UserSearchService;
 @RestController
 @RequestMapping("/admin/")
 public class TestRestController {
-
+        
+	@Autowired private UserRepository userRepository;
 	 private final UserSearchService service;
 
 	    public TestRestController(UserSearchService service) {
 	        this.service = service;
 	    }
 
-	    @GetMapping("/try/user/list")
-	    public ResponseEntity<?> search(@RequestParam String keyword, HttpSession session) {
+	    @GetMapping("/users/list")
+	    public ResponseEntity<?> search(HttpSession session) {
 	        UserBean loginUser = (UserBean) session.getAttribute("user");
 	        if (loginUser == null || loginUser.getAuthority() > 1) {
 	            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
 	        }
-	        return ResponseEntity.ok(service.search(keyword));
+	        else {
+	        	List<UserDTO> users = userRepository.findAll().stream()
+	        	.map(user -> new UserDTO(user.getName(), user.getEmail(), user.getId())).toList();
+	        	return ResponseEntity.ok(users);
+	        }
 	    }
 	
 	

@@ -5,10 +5,15 @@
 <head>
 	<meta charset="UTF-8" />
 	<title th:text="#{admin.menu}+' | '+ #{shop.title}"> </title>
-	<script type="text/javascript" th:src="@{/js/common.js}"></script>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/order/style.css}" />
+</head>
 <body>
-
-successed
-
+	<div class="ao ao-narrow">
+		<div class="ao-card ao-done">
+			<span class="ao-done-icon">✓</span>
+			<p>Successed</p>
+			<a th:href="@{/admin/order/list}" class="ao-btn ao-btn-primary" th:text="#{admin.menu.order.list}"></a>
+		</div>
+	</div>
 </body>
 </html>

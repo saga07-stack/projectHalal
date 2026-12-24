@@ -63,6 +63,15 @@ public interface ItemRepository extends JpaRepository<Item, Integer> {
 		       "AND i.dateExpired <= :limitDate")
 		List<Item> findExpiringItems(@Param("limitDate") LocalDate limitDate);
 
+	/* Expired list page (paging sahit). Purano expiry date pahile aaunchha. */
+	@Query("SELECT i FROM Item i WHERE i.deleteFlag <> 1 " +
+			"AND i.dateExpired IS NOT NULL " +
+			"AND i.dateExpired <= :limitDate " +
+			"ORDER BY i.dateExpired, i.id")
+	org.springframework.data.domain.Page<Item> findExpiringItems(@Param("limitDate") LocalDate limitDate,
+			org.springframework.data.domain.Pageable pageable);
+
+
 	List<Item> findByCategoryIdAndDeleteFlagOrderByInsertDateDescIdDesc(int categoryId,
 			int i);
 	

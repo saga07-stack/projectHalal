@@ -8,79 +8,106 @@
 </head>
 
 <body class="admin user_list">
-	<h2 th:class="title" th:text="#{user}+#{title.list}"></h2>
-	
-	
-	
-	
-	<form th:if="${registrable}" th:action="@{/admin/user/regist/input}" method="post" class="sign_up_form">
-		<input type="submit" value="会員新規登録" class="menu_button" />
-	</form>
-	
-	
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/newfolder/adminUser.css}" />
 
-	<!--/* 追加登録不可メッセージ */-->
-	<ul class="error_message" th:unless="${registrable}">
-	<br/>
-		<li class="error_msg">
+	<div class="au">
+		<div class="au-head">
+			<h2 class="au-title" th:text="#{user}+#{title.list}"></h2>
+			<form th:if="${registrable}" th:action="@{/admin/user/regist/input}" method="post">
+				<button type="submit" class="au-btn au-btn-primary">＋ 会員新規登録</button>
+			</form>
+		</div>
+
+		
+<div class="dropdown-container">
+		<input id="userKeyword" class="au-search" placeholder="search">
+
+
+    <select id="fruit" name="fruit" class="custom-dropdown">
+        <option value="">Filter</option>
+        <option   value="apple">Apple</option>
+        <option value="banana">Banana</option>
+        <option value="orange">Orange</option>
+        <option value="mango">Mango</option>
+    </select>
+</div>
+
+
+		<!--/* 追加登録不可メッセージ */-->
+		<div class="au-error" th:unless="${registrable}">
 			<span th:text="#{msg.cannot.regist(#{user})}"></span>
-		</li>
-	</ul>
+		</div>
+         <p id="p"> </p>
+<!--          <table id="userTableBody">
+         <tr id="tTH" > </tr>
+         <tr id="test" > 
+         
+         </tr>
+                  
+         </table> -->
+         
+		<table  class="au-table" id="userTableBody" th:if="!${#lists.isEmpty(users)}">
+			<tr id="tTH" >
+				<th>[[#{data.id}]]</th>
+				<th>[[#{userForm.name}]]</th>
+				<th>[[#{userForm.email}]]</th>
+				<th>[[#{data.operate}]]</th>
+			</tr>
+			<tr id="test" th:each="user: ${users}">
+				<td th:attr="data-label=#{data.id}" th:text="${user.id}"></td>
+				<td th:attr="data-label=#{userForm.name}">
+					<a class="au-name" th:href="@{/admin/user/detail/{id}(id=${user.id})}">
+						<span class="au-avatar" th:text="${#strings.substring(user.name, 0, 1)}"></span>
+						<span th:text="${user.name}"></span>
+					</a>
+				</td>
+				<td th:attr="data-label=#{userForm.email}" th:text="${user.email}"></td>
+				<td th:attr="data-label=#{data.operate}">
+					<div class="au-row-actions">
+						<form th:action="@{/admin/user/update/input/{id}(id=${user.id})}" method="post">
+							<button type="submit" class="au-btn">変更</button>
+						</form>
+						<form th:action="@{/admin/user/delete/check/{id}(id=${user.id})}" method="post">
+							<button type="submit" class="au-btn au-btn-danger delete" th:disabled="${user.id==session.user.id}">削除</button>
+						</form>
+					</div>
+				</td>
+			</tr>
+		</table>
 
-	<table class="list_table" th:if="!${#lists.isEmpty(users)}">
-		<tr>
-			<th>[[#{data.id}]]</th>
-			<th>[[#{userForm.name}]]</th>
-			<th>[[#{userForm.email}]]</th>
-			<th>[[#{data.operate}]]</th>
+		<!--/* ページリンク */-->
+		<!--/* 3 ota page number matra dekhaune: 1-3, 3-5, 5-7 ... */-->
+		<ul class="paging" th:if="!${#lists.isEmpty(users)}"
+			th:with="block=${pages.number / 2 * 2}, maxStart=${pages.totalPages > 3 ? pages.totalPages - 3 : 0},
+				start=${block < maxStart ? block : maxStart}, end=${pages.totalPages > start + 3 ? start + 2 : pages.totalPages - 1}">
+			<li th:class="${pages.first} ? 'disabled':''">
+				<span th:if="${pages.first}">&lt;&lt;</span>
+				<a th:if="${not pages.first}" th:href="@{${url}(page=0)}">&lt;&lt;</a>
+			</li>
+			<li th:class="${pages.first} ? 'disabled':''">
+				<span th:if="${pages.first}">&lt;</span>
+				<a th:if="${not pages.first}" th:href="@{${url}(page=${pages.number - 1})}">&lt;</a>
+			</li>
+			<li th:each="i : ${#numbers.sequence(start, end)}" th:class="${i == pages.number} ? 'active' : ''">
+				<span th:if="${i == pages.number}" th:text="${i + 1}">1</span>
+				<a th:if="${i != pages.number}" th:href="@{${url}(page=${i})}" th:text="${i + 1}">1</a>
+			</li>
+			<li th:class="${pages.last} ? 'disabled':''">
+				<span th:if="${pages.last}">&gt;</span>
+				<a th:if="${not pages.last}" th:href="@{${url}(page=${pages.number + 1})}">&gt;</a>
+			</li>
+			<li th:class="${pages.last} ? 'disabled':''">
+				<span th:if="${pages.last}">&gt;&gt;</span>
+				<a th:if="${not pages.last}" th:href="@{${url}(page=(${pages.totalPages}-1))}">&gt;&gt;</a>
+			</li>
+		</ul>
 
-		</tr>
-		<tr th:each="user: ${users}">
-			<td th:text="${user.id}"></td>
-			<td><a th:href="@{/admin/user/detail/{id}(id=${user.id})}" th:text="${user.name}"></a></td>
-			<td th:text="${user.email}"></td>
-			<td>
-				<form th:action="@{/admin/user/update/input/{id}(id=${user.id})}" method="post">
-					<input type="submit" value="変更" />
-				</form>
-				<form th:action="@{/admin/user/delete/check/{id}(id=${user.id})}" method="post">
-					<input type="submit" value="削除" class="delete" disabled th:if="${user.id==session.user.id}" />
-					<input type="submit" value="削除" class="delete" th:unless="${user.id==session.user.id}" />
-				</form>
-			</td>
-		</tr>
-	</table>
-	
-	<!--/* ページリンク */-->
-	<ul class="paging" th:if="!${#lists.isEmpty(users)}">
-		<!-- 先頭のページリンク表示処理 --> 
-		<!--1ページ目の場合はクラスの名前をdisabledに設定--> 
-		<li th:class="${pages.first} ? 'disabled':''">
-			<!--1ページ目の場合は<<を表示-->
-			<span th:if="${pages.first}">&lt;&lt;</span>
-			<!-- 1ページ目ではない場合、１ページ目のリンクを表示-->
-			<a th:if="${not pages.first}" th:href="@{${url}(page=0)}">&lt;&lt;</a>
-		</li>
-		<!--ページ番号指定のリンク表示処理--> 
-		<!-- #numbersのsequence()メソッドを使用して配列を作成し、被繰り返し変数として利用 -->
-		<li th:each='i : ${#numbers.sequence(0, pages.totalPages-1)}' th:class="(${i}==${pages.number})? 'active' : ''">
-			<span th:if='${i}==${pages.number}' th:text='${i+1}'>1</span>
-			<a th:if='${i}!=${pages.number}' th:href="@{${url}(page=${i})}">
-				<span th:text='${i+1}'>1</span>
-			</a>
-		</li>
-		<!-- 末尾ページのリンク --> 
-		<!--1ページ目の場合はクラスの名前をdisabledに設定--> 
-		<li th:class="${pages.last} ? 'disabled':''">
-			<!--末尾のページの場合は>>を表示-->
-			<span th:if="${pages.last}">&gt;&gt;</span>
-			<!-- 末尾ページではない場合、末尾ページへのリンクを表示-->
-			<a th:if="${not pages.last}" th:href="@{${url}(page=(${pages.totalPages}-1))}">&gt;&gt;</a>
-		</li>
-	</ul>
-	<form th:action ="@{/admin/menu}"             > 
-	<input type="submit" value="Back" class="menu_button" />
-	</form>
+		<a th:href="@{/admin/menu}" class="au-btn">Back</a>
+
+		<!--/* layout_4block ko script le yo id khojchha, nahataune */-->
+		<div id="userTableBody">
+		
+		</div>
+	</div>
 </body>
-
 </html>

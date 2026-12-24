@@ -5,56 +5,46 @@
 <head>
 	<meta charset="UTF-8" />
 	<title th:text="#{admin.menu}+' | '+ #{shop.title}"> </title>
-	<script type="text/javascript" th:src="@{/js/common.js}"></script>
+</head>
 <body>
-<div id="userDetailsArea" > 
-<h1> Delivery Address Details  </h1>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/order/style.css}" />
 
-<table> 
+	<div class="ao ao-narrow">
+		<div class="ao-head">
+			<h2 class="ao-title">Process Order</h2>
+		</div>
 
-<tr>
-<th> Name </th>
-<th> Address </th>
-<th> Payment Method </th>
-<th> Postal Code </th>
-<th> Phone Number </th>
+		<div class="ao-card" th:object="${order}">
+			<h3>Delivery Address Details</h3>
+			<dl class="ao-info">
+				<div><dt>Name</dt><dd th:text="*{name}"></dd></div>
+				<div><dt>Address</dt><dd th:text="*{address}"></dd></div>
+				<div>
+					<dt>Payment Method</dt>
+					<dd th:switch="*{payMethod}"><span th:case="1">[[#{paymethod.credit.str}]]</span><span th:case="2">[[#{paymethod.bank.str}]]</span><span th:case="3">[[#{paymethod.onarrival.str}]]</span><span th:case="4">[[#{paymethod.emoney.str}]]</span><span th:case="5">[[#{paymethod.convenience.str}]]</span></dd>
+				</div>
+				<div><dt>Postal Code</dt><dd th:text="*{postalCode}"></dd></div>
+				<div><dt>Phone Number</dt><dd th:text="*{phoneNumber}"></dd></div>
+			</dl>
+		</div>
 
-
-</tr>
-<tr th:object="${order}" >
-<td  th:text ="${order.name}" > </td>
-<td  th:text ="${order.address}" > </td>
-<td  th:text ="${order.payMethod}" > </td>
-<td  th:text ="${order.postalCode}" > </td>
-<td  th:text ="${order.phoneNumber}" > </td>
-
-
-
-</tr>
-
-</table>
-
-
-
-</div>
-
-
-<div id="orderDetailsInputArea" >  
-<h1>Order Details Input Area </h1>
-
-</div>
-
-<form th:object="${orderInquiriesForm}" th:action="@{/admin/order/process/confirm}" method="post">
-    <span>Inquiry Code</span>     <input type="text" th:field="*{inquiryCode}">
-    <span>Customer Name</span>    <input type="text" th:field="*{customerName}">
-    <span>Customer Phone</span>   <input type="text" th:field="*{customerPhone}">
-    <span>Customer Address</span> <input type="text" th:field="*{customerAddress}">
-    <span>Sent By</span>          <input type="number" th:field="*{sentBy}">
-    <span>Sent At</span>          <input type="date" th:field="*{sentAt}">
-    <span>Expire At</span>        <input type="date" th:field="*{expiresAt}">
-    <span>Use Flag</span>         <input type="text" th:field="*{usedFlag}">
-    <input type="submit" value="Submit">
-</form>
-
+		<div class="ao-card">
+			<h3>Order Details Input Area</h3>
+			<form class="ao-form" th:object="${orderInquiriesForm}" th:action="@{/admin/order/process/confirm}" method="post">
+				<label class="ao-field"><span>Inquiry Code</span><input type="text" class="ao-input" th:field="*{inquiryCode}"></label>
+				<label class="ao-field"><span>Customer Name</span><input type="text" class="ao-input" th:field="*{customerName}"></label>
+				<label class="ao-field"><span>Customer Phone</span><input type="text" class="ao-input" th:field="*{customerPhone}"></label>
+				<label class="ao-field"><span>Customer Address</span><input type="text" class="ao-input" th:field="*{customerAddress}"></label>
+				<label class="ao-field"><span>Sent By</span><input type="number" class="ao-input" th:field="*{sentBy}"></label>
+				<label class="ao-field"><span>Sent At</span><input type="date" class="ao-input" th:field="*{sentAt}"></label>
+				<label class="ao-field"><span>Expire At</span><input type="date" class="ao-input" th:field="*{expiresAt}"></label>
+				<label class="ao-field"><span>Use Flag</span><input type="text" class="ao-input" th:field="*{usedFlag}"></label>
+				<div class="ao-actions">
+					<a th:href="@{/admin/order/list}" class="ao-btn">戻る</a>
+					<button type="submit" class="ao-btn ao-btn-primary">Submit</button>
+				</div>
+			</form>
+		</div>
+	</div>
 </body>
 </html>

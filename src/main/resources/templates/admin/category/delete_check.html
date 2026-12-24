@@ -8,27 +8,29 @@
 </head>
 
 <body class="admin category_delete_check">
-	<h2 th:class="title" th:text="#{category}+#{title.delete.check}"></h2>
-	<p th:class="check_message" th:text="#{msg.delete.check}"></p>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Admin/category/style.css}" />
 
-	<div class="user_info_form_area" th:object=${categoryForm}>
-		<ul class="input_list">
-			<li>
-				<span class="input_title">[[#{categoryForm.name}]]</span>
-				<span class="input_value" th:text="*{name}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{categoryForm.description}]]</span>
-				<span class="input_value" th:text="*{description}"></span>
-			</li>
-		</ul>
-		<form th:action="@{/admin/category/delete/complete}" method="post">
-			<input type="submit" value="削除" class="delete" />
-		</form>
-		<form th:action="@{/admin/category/detail/{id}(id=*{id})}" method="post">
-			<input type="submit" value="戻る" class="back_button" />
-		</form>
+	<div class="ac ac-narrow">
+		<div class="ac-head">
+			<h2 class="ac-title" th:text="#{category}+#{title.delete.check}"></h2>
+		</div>
+		<div class="ac-error" th:text="#{msg.delete.check}"></div>
+
+		<div class="ac-card" th:object="${categoryForm}">
+			<dl class="ac-info">
+				<div><dt>[[#{categoryForm.name}]]</dt><dd th:text="*{name}"></dd></div>
+				<div><dt>[[#{categoryForm.description}]]</dt><dd th:text="*{description}"></dd></div>
+			</dl>
+
+			<div class="ac-actions">
+				<form th:action="@{/admin/category/detail/{id}(id=*{id})}" method="post">
+					<button type="submit" class="ac-btn">戻る</button>
+				</form>
+				<form th:action="@{/admin/category/delete/complete}" method="post">
+					<button type="submit" class="ac-btn ac-btn-danger delete">削除</button>
+				</form>
+			</div>
+		</div>
 	</div>
 </body>
-
 </html>
