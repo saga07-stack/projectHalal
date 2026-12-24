@@ -18,7 +18,20 @@
 			</form>
 		</div>
 
+		
+<div class="dropdown-container">
 		<input id="userKeyword" class="au-search" placeholder="search">
+
+
+    <select id="fruit" name="fruit" class="custom-dropdown">
+        <option value="">Filter</option>
+        <option   value="apple">Apple</option>
+        <option value="banana">Banana</option>
+        <option value="orange">Orange</option>
+        <option value="mango">Mango</option>
+    </select>
+</div>
+
 
 		<!--/* 追加登録不可メッセージ */-->
 		<div class="au-error" th:unless="${registrable}">
