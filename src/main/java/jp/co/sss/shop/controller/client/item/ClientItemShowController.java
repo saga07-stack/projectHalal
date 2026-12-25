@@ -16,6 +16,7 @@ import jp.co.sss.shop.entity.Item;
 import jp.co.sss.shop.repository.CategoryRepository;
 import jp.co.sss.shop.repository.ItemRepository;
 import jp.co.sss.shop.service.BeanTools;
+import jp.co.sss.shop.util.Constant;
 
 /**
  * 商品管理 一覧表示機能(一般会員用)のコントローラクラス
@@ -56,9 +57,16 @@ public class ClientItemShowController {
 	public String showAllItemByCategory(
 			Model model ,
 			@PathVariable("categoryId") Integer categoryId) {
-		List<Item> items = itemRepository.findItemsByCategoryId( categoryId);
+		// naya item pahila
+		List<Item> items = itemRepository.findByCategoryIdAndDeleteFlagOrderByInsertDateDescIdDesc(
+				categoryId, Constant.NOT_DELETED);
 		
 		model.addAttribute("items", items);
+		// page ko heading ra category chips ko lagi
+		model.addAttribute("currentCategory",
+				categoryRepository.findByIdAndDeleteFlag(categoryId, Constant.NOT_DELETED));
+		model.addAttribute("categories",
+				categoryRepository.findByDeleteFlagOrderByInsertDateDescIdDesc(Constant.NOT_DELETED));
 		return "client/category/list";
 	}
 }

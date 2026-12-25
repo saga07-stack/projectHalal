@@ -1,0 +1,346 @@
+@charset "UTF-8";
+/* ============================================================================
+ * CATEGORY ITEMS PAGE (templates/client/category/list.html)
+ * Sabai rule #categoryPage bhitra chha, tyasaile aru page lai asar gardaina.
+ * Color change garna: talako variables matra change garne.
+ * ========================================================================== */
+#categoryPage {
+	--cat-ink: #0f3d3a;
+	--cat-main: #0f766e; /* header ko teal */
+	--cat-muted: #4f6664;
+	--cat-line: #d3e2e0;
+	--cat-tint: #e2f0ee;
+	--cat-accent: #d34320;
+	padding: 8px 0 24px;
+	color: var(--cat-ink);
+}
+
+/* Yo page ma matra content area alik chaudaa */
+#mainParent:has(#categoryPage) {
+	max-width: 1240px;
+}
+
+#categoryPage a {
+	color: inherit;
+	text-decoration: none;
+}
+
+#categoryPage :is(a, button, select):focus-visible {
+	outline: 3px solid var(--cat-ink);
+	outline-offset: 2px;
+}
+
+/* ---- Heading ---- */
+#categoryPage .cat-breadcrumb {
+	display: flex;
+	gap: 8px;
+	font-size: 0.875rem;
+	color: var(--cat-muted);
+}
+
+#categoryPage .cat-breadcrumb a:hover {
+	text-decoration: underline;
+}
+
+#categoryPage .cat-heading h1 {
+	margin: 12px 0 0;
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+	font-weight: 700;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+}
+
+#categoryPage .cat-heading p {
+	max-width: 65ch;
+	margin: 8px 0 0;
+	font-size: 1rem;
+	color: var(--cat-muted);
+}
+
+/* ---- Category chips (mobile ma side scroll) ---- */
+#categoryPage .cat-chips {
+	position: relative;
+	display: flex;
+	gap: 8px;
+	margin: 20px 0 0;
+	padding: 4px 4px 12px;
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+#categoryPage .cat-chip {
+	flex: none;
+	padding: 9px 16px;
+	border: 1px solid var(--cat-line);
+	border-radius: 999px;
+	background: #fff;
+	font-size: 0.9375rem;
+	white-space: nowrap;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+#categoryPage .cat-chip:hover {
+	border-color: var(--cat-ink);
+	background: var(--cat-tint);
+}
+
+#categoryPage .cat-chip.is-active {
+	border-color: var(--cat-main);
+	background: var(--cat-main);
+	color: #fff;
+	font-weight: 600;
+}
+
+/* ---- Item count + sort ---- */
+#categoryPage .cat-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 8px 0 16px;
+	font-size: 0.9375rem;
+	color: var(--cat-muted);
+}
+
+#categoryPage .cat-toolbar label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#categoryPage .cat-toolbar select {
+	width: auto;
+	height: 40px;
+	margin: 0;
+	padding: 0 10px;
+	border: 1px solid var(--cat-line);
+	border-radius: 8px;
+	background: #fff;
+	color: var(--cat-ink);
+}
+
+/* ---- Product cards ---- */
+#categoryPage .cat-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 28px 20px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#categoryPage .cat-card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+#categoryPage .cat-card-media {
+	position: relative;
+	aspect-ratio: 1;
+	overflow: hidden;
+	border: 1px solid var(--cat-line);
+	border-radius: 14px;
+	background: #fff;
+}
+
+#categoryPage .cat-card-media a {
+	display: block;
+	height: 100%;
+}
+
+#categoryPage .cat-card-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	padding: 12px;
+	object-fit: contain;
+	transition: transform 0.25s ease;
+}
+
+#categoryPage .cat-card:hover .cat-card-media img {
+	transform: scale(1.04);
+}
+
+#categoryPage .is-sold-out .cat-card-media img {
+	opacity: 0.45;
+}
+
+#categoryPage .cat-sold-out {
+	position: absolute;
+	left: 10px;
+	bottom: 10px;
+	padding: 4px 10px;
+	border-radius: 6px;
+	background: var(--cat-ink);
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+}
+
+/* Heart button: image ko mathi */
+#categoryPage .cat-fav {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--cat-line);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--cat-accent);
+	font-size: 1.375rem;
+	line-height: 1;
+}
+
+#categoryPage .cat-fav:hover {
+	border-color: var(--cat-accent);
+}
+
+#categoryPage .cat-fav.active {
+	border-color: var(--cat-accent);
+	background: var(--cat-accent);
+	color: #fff;
+}
+
+/* common.js le "Favourite" text pani thapchha, yaha icon matra dekhaune */
+#categoryPage .cat-fav .fav-text {
+	display: none;
+}
+
+#categoryPage .cat-card-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding-top: 12px;
+}
+
+#categoryPage .cat-card h2 {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+#categoryPage .cat-card h2 a:hover {
+	text-decoration: underline;
+}
+
+#categoryPage .cat-card-desc {
+	display: -webkit-box;
+	margin: 4px 0 0;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	font-size: 0.875rem;
+	line-height: 1.45;
+	color: var(--cat-muted);
+}
+
+#categoryPage .cat-price {
+	margin: auto 0 0;
+	padding: 10px 0;
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+/* ---- Button ---- */
+#categoryPage .cat-btn {
+	display: block;
+	/* width/height/margin: stylesheet.css ko global button rule lai hataauna */
+	width: auto;
+	height: auto;
+	min-height: 44px;
+	margin: 0;
+	padding: 10px 16px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--cat-main);
+	color: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	text-align: center;
+	transition: background-color 0.15s;
+}
+
+#categoryPage .cat-btn:hover {
+	background: #0b5a54;
+}
+
+#categoryPage .cat-btn.active {
+	background: #1d7a35;
+}
+
+#categoryPage .cat-btn:disabled {
+	background: var(--cat-tint);
+	color: var(--cat-muted);
+	cursor: not-allowed;
+}
+
+/* ---- Item nabhayeko category ---- */
+#categoryPage .cat-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	margin-top: 16px;
+	padding: 56px 20px;
+	border-radius: 14px;
+	background: var(--cat-tint);
+	text-align: center;
+}
+
+#categoryPage .cat-empty p {
+	margin: 0;
+	font-size: 1.0625rem;
+}
+
+/* ---- Phone: ek line ma 2 ota card ---- */
+@media (max-width: 560px) {
+	#categoryPage .cat-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 18px 12px;
+	}
+
+	/* card ko length chhoto */
+	#categoryPage .cat-card-media {
+		aspect-ratio: 4 / 3;
+	}
+
+	#categoryPage .cat-card-media img {
+		padding: 8px;
+	}
+
+	#categoryPage .cat-card-body {
+		padding-top: 8px;
+	}
+
+	#categoryPage .cat-card-desc {
+		margin-top: 2px;
+		-webkit-line-clamp: 1;
+	}
+
+	#categoryPage .cat-price {
+		padding: 4px 0 8px;
+		font-size: 1.0625rem;
+	}
+
+	#categoryPage .cat-btn {
+		padding: 10px 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#categoryPage * {
+		transition: none !important;
+	}
+}

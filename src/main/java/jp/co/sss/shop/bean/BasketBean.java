@@ -29,6 +29,9 @@ public class BasketBean {
 	private Integer orderNum = 1;
 
 	private String imagePath;
+
+	/** cart page ma price ra total dekhauna */
+	private Integer price;
 	
 	/**
 	 * コンストラクタ
@@ -118,6 +121,14 @@ public class BasketBean {
 	 */
 	public Integer getOrderNum() {
 		return orderNum;
+	}
+
+	public Integer getPrice() {
+		return price;
+	}
+
+	public void setPrice(Integer price) {
+		this.price = price;
 	}
 
 	public String getImagePath() {

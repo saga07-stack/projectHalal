@@ -82,10 +82,17 @@ public class BasketController {
 	        b.setId(item.getId());
 	        b.setName(item.getName());
 	        b.setStock(item.getStock());
+	        b.setPrice(item.getPrice());
+	        b.setImagePath(item.getImage());
 	        b.setOrderNum(c.getQuantity());       // cart_items bata
 	        basketBeans.add(b);
 	    }
 	 
+	    int subtotal = 0;
+	    for (BasketBean b : basketBeans) {
+	        subtotal += b.getPrice() * b.getOrderNum();
+	    }
+	    model.addAttribute("subtotal", subtotal);
 	    model.addAttribute("basketBeans", basketBeans);
 	   // return "client/basket/list";
 	

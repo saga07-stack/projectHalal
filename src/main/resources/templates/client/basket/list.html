@@ -7,89 +7,118 @@
 	<meta charset="UTF-8" />
 </head>
 
-<body class="user shopping_basket">
-<div id="basketList">
+<body>
+	<!--/* Design: static/css/cart.css */-->
+	<link rel="stylesheet" type="text/css" th:href="@{/css/cart.css}" />
 
-	<div class="basket-hero">
-		<h2 class="title basket-hero-title">🛒 <span th:text="#{basket}"></span></h2>
-		<p class="basket-hero-subtitle" th:if="${session.basketBeans != null}">Review your items before checking out</p>
-	</div>
+	<div id="cartPage" th:with="hasItems=${!#lists.isEmpty(basketBeans)}">
+		<h1 th:text="#{basket}"></h1>
 
-	<th:block th:if="${itemNameListLessThan != null || itemNameListZero != null}">
+		<!--/* ---- Stock ko warning ---- */-->
+		<ul class="cart-alert" role="alert" th:if="${itemNameListLessThan != null or itemNameListZero != null}">
+			<li th:each="err : ${itemNameListLessThan}" th:text="#{msg.basket.stock.short(${err})}"></li>
+			<li th:each="err : ${itemNameListZero}" th:text="#{msg.basket.stock.none(${err})}"></li>
+		</ul>
 
-		<div class="basket-alert-box">
-			<ul class="error_list_no_mark" th:if="${itemNameListLessThan != null}">
-				<li th:each="err : ${itemNameListLessThan}" th:text="#{msg.basket.stock.short(${err})}"></li>
+		<!--/* ---- Khali cart ---- */-->
+		<div class="cart-empty" th:unless="${hasItems}">
+			<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+				stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h8.7a1.5 1.5 0 0 0 1.5-1.2L21 7H6" />
+				<circle cx="9.5" cy="20" r="1.3" /><circle cx="17.5" cy="20" r="1.3" />
+			</svg>
+			<p th:text="#{msg.basket.list.none}"></p>
+			<a class="cart-btn" th:href="@{/}">Start shopping</a>
+		</div>
+
+		<div class="cart-layout" th:if="${hasItems}">
+			<!--/* ---- Items ---- */-->
+			<ul class="cart-items">
+				<li class="cart-item" th:each="item : ${basketBeans}" th:attr="data-item-id=${item.id}">
+					<a class="cart-photo" th:href="@{/items/details/{id}(id=${item.id})}" tabindex="-1" aria-hidden="true">
+						<img th:src="${item.imagePath != null} ? @{/images/{image}(image=${item.imagePath})} : @{/images/common/no_image.jpg}"
+							th:attr="data-fallback=@{/images/common/no_image.jpg}"
+							onerror="this.onerror=null;this.src=this.dataset.fallback" alt="" />
+					</a>
+
+					<div class="cart-info">
+						<h2><a th:href="@{/items/details/{id}(id=${item.id})}" th:text="${item.name}"></a></h2>
+						<p class="cart-unit">Rs <span th:text="${#numbers.formatInteger(item.price, 1, 'COMMA')}"></span>
+							× <span th:text="${item.orderNum}"></span></p>
+						<p class="cart-stock" th:if="${item.stock > 5 and item.stock >= item.orderNum}" th:text="#{data.in.stock}"></p>
+						<p class="cart-stock is-low" th:if="${item.stock > 0 and (item.stock <= 5 or item.stock < item.orderNum)}"
+							th:text="'Only ' + ${item.stock} + ' left'"></p>
+						<p class="cart-stock is-out" th:if="${item.stock <= 0}" th:text="#{data.out.of.stock}"></p>
+					</div>
+
+					<p class="cart-line-total">Rs <span th:text="${#numbers.formatInteger(item.price * item.orderNum, 1, 'COMMA')}"></span></p>
+
+					<form class="cart-remove" th:action="@{/client/basket/delete}" method="post">
+						<input type="hidden" name="id" th:value="${item.id}" />
+						<button type="submit" th:attr="aria-label='Remove ' + ${item.name}">Remove</button>
+					</form>
+				</li>
 			</ul>
 
-			<ul class="error_list_no_mark" th:if="${itemNameListZero != null}">
-				<li th:each="err : ${itemNameListZero}" th:text="#{msg.basket.stock.none(${err})}"></li>
-			</ul>
+			<!--/* ---- Total + order ---- */-->
+			<section class="cart-summary" aria-label="Order summary">
+				<h2>Order summary</h2>
+				<dl>
+					<div><dt>Items</dt><dd th:text="${#aggregates.sum(basketBeans.![orderNum])}"></dd></div>
+					<div class="cart-total"><dt>Subtotal</dt><dd>Rs <span th:text="${#numbers.formatInteger(subtotal, 1, 'COMMA')}"></span></dd></div>
+				</dl>
+				<form th:action="@{/client/order/address/input}" method="post">
+					<button type="submit" class="cart-btn">Proceed with order</button>
+				</form>
+				<a class="cart-btn is-plain" th:href="@{/}">Continue shopping</a>
+				<form class="cart-clear" th:action="@{/client/basket/allDelete}" method="post"
+					onsubmit="return confirm('Remove all items from your cart?')">
+					<button type="submit">Clear cart</button>
+				</form>
+			</section>
 		</div>
-	</th:block>
 
-	<div class="basket-empty" th:if="${session.basketBeans == null}">
-		<div class="basket-empty-icon">🛍️</div>
-		<p th:text="#{msg.basket.list.none}"></p>
+		<!--/* ---- Aru item haru (talako script le bharchha; item nabhaye lukinchha) ---- */-->
+		<section class="cart-more" id="cartMore" hidden>
+			<h2>You may also like</h2>
+			<ul></ul>
+		</section>
 	</div>
 
-	<th:block th:if="${session.basketBeans != null}">
-		<div class="basket-table-wrap">
-			<table class="list_table basket basket-fancy-table">
-				<thead>
-					<tr>
-						<th>[[#{data.basket.item.name}]]</th>
-						<th>[[#{data.basket.count}]]</th>
-						<th>[[#{data.basket.operate}]]</th>
-						<th>[[#{data.basket.stock.status}]]</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr th:each="item, status : ${basketBeans}">
-						<td th:attr="data-label=#{data.basket.item.name}">
-							<a th:href="@{/items/details/{id}(id=${item.id})}" th:text="${item.name}"></a>
-						</td>
-						
-						<td th:attr="data-label=#{data.basket.count}" th:text="${item.orderNum}">
-						
-						</td>
-						<td th:attr="data-label=#{data.basket.operate}">
-							<form th:action="@{/client/basket/delete}" method="post">
-								<input type="hidden" name="id" th:value="${item.id}" /> <input type="submit" value="Delete"
-									class="delete" />
-							</form>
-						</td>
-						<td th:attr="data-label=#{data.basket.stock.status}" th:if="${item.stock == 0}" th:text="#{data.out.of.stock}"></td>
-						<td th:attr="data-label=#{data.basket.stock.status}" th:if="${item.stock > 5}" th:text="#{data.in.stock}"></td>
-						<td th:attr="data-label=#{data.basket.stock.status}" th:if="${item.stock >= 1 and 5 >= item.stock }" th:text="${item.stock}"></td>
-					</tr>
-				</tbody>
-			</table>
-		</div>
-		<div class="user_info_form_area shopping_button basket-actions">
+	<script th:inline="javascript">
+	document.addEventListener("DOMContentLoaded", () => {
+		const base = /*[[@{/}]]*/ "/shared_shop/";
+		const section = document.getElementById("cartMore");
+		const inCart = new Set([...document.querySelectorAll("#cartPage .cart-item")].map((li) => li.dataset.itemId));
 
-			<form th:action="@{/client/order/address/input}" method="post">
-				<input type="submit" value="Proceed with Order" />
-			</form>
+		fetch(`${base}items/all`)
+			.then((response) => response.json())
+			.then((items) => {
+				// cart ma nabhayeko ra stock bhayeko 4 ota item
+				items.filter((item) => item.stock !== 0 && !inCart.has(String(item.id))).slice(0, 4).forEach((item) => {
+					const link = document.createElement("a");
+					link.href = `${base}items/details/${item.id}`;
 
-			<form th:action="@{/client/basket/allDelete}" method="post">
-				<input type="submit" value="Clear Shopping Cart" class="delete" />
-			</form>
-		</div>
-	</th:block>
+					const img = document.createElement("img");
+					img.alt = "";
+					img.onerror = () => { img.onerror = null; img.src = `${base}images/common/no_image.jpg`; };
+					img.src = `${base}images/${item.imagePath ? encodeURIComponent(item.imagePath) : "common/no_image.jpg"}`;
 
-	<!-- ===== You May Also Like ===== -->
-	<div class="basket-recommend-section">
-		<h3 class="basket-recommend-title">✨ You May Also Like</h3>
-		<p class="basket-recommend-subtitle">Popular picks our customers love</p>
-		<div id="basketRecommendedItems" class="basket-recommend-grid">
-			<p class="basket-recommend-loading">Loading recommendations...</p>
-		</div>
-	</div>
+					const name = document.createElement("span");
+					name.textContent = item.name;
+					const price = document.createElement("strong");
+					price.textContent = `Rs ${item.price.toLocaleString("en-US")}`;
 
-</div>
-
-
+					link.append(img, name, price);
+					const li = document.createElement("li");
+					li.append(link);
+					section.querySelector("ul").append(li);
+					section.hidden = false;
+				});
+			})
+			.catch((error) => console.error("Recommendations load error:", error));
+	});
+	</script>
 </body>
 
 </html>

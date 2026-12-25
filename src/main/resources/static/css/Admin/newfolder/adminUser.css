@@ -46,6 +46,7 @@
 .au .au-table td { padding: 12px 14px; background: #fff; border: 0; border-top: 1px solid var(--au-border); border-bottom: 1px solid var(--au-border); text-align: left; }
 .au .au-table td:first-child { border-left: 1px solid var(--au-border); border-radius: 10px 0 0 10px; }
 .au .au-table td:last-child { border-right: 1px solid var(--au-border); border-radius: 0 10px 10px 0; }
+.au .au-table tbody tr { cursor: pointer; }
 .au .au-table tr:hover td { background: var(--au-accent-soft); }
 .au .au-name { display: inline-flex; align-items: center; gap: 10px; color: var(--au-text); font-weight: 600; text-decoration: none; }
 .au .au-avatar { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--au-accent); color: #fff; }
@@ -87,7 +88,7 @@
 	.au .au-table tbody,
 	.au .au-table tr,
 	.au .au-table td { display: block; width: 100%; }
-	.au .au-table tr:first-child { display: none; }
+	.au .au-table thead { display: none; }
 	.au .au-table tr { margin-bottom: 12px; }
 	.au .au-table td,
 	.au .au-table td:first-child,
