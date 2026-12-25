@@ -3,60 +3,71 @@
 	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
 
 <head>
-	<title th:text="#{user}+#{title.update.input}+' | '+ #{shop.title}"> </title>
+	<title th:text="'Edit Profile | '+ #{shop.title}"> </title>
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 </head>
 
-<body th:object="${userForm}" class="user user_update_input">
-	<div class="form-container registration-form">
-		<div class="form-card">
-			<div class="form-header with-border">
-				<h2 class="form-title" th:text="#{user}+#{title.update.input}"></h2>
-				<p class="form-subtitle" th:text="#{msg.update.input}"></p>
-			</div>
-			<form th:action="@{/client/user/update/check}" method="post" class="user_info_form" th:object="${userForm}">
+<body>
+	<!--/* Design: static/css/profile.css */-->
+	<link rel="stylesheet" type="text/css" th:href="@{/css/profile.css}" />
 
-				<th:block th:if="${#fields.hasErrors()}">
-					<div class="error-container">
-						<ul class="error-list">
-							<li th:each="err:${#fields.detailedErrors()}" th:text="${err.message}"></li>
-							<li th:text ="${errorMessage}" > </li>
-							</ul>
-					</div>
-				</th:block>
-				<div class="input-list">
-					<div class="form-group">
-						<label><span class="form-label">[[#{userForm.email}]]</span></label>
-						<input type="text" th:field="*{email}" class="form-input" />
-					</div>
-					<div class="form-group">
-						<label><span class="form-label">[[#{userForm.password}]]</span></label>
-						<input type="password" th:field="*{password}" class="form-input" />
-					</div>
-					<div class="form-group">
-						<label><span class="form-label">[[#{userForm.name}]]</span></label>
-						<input type="text" th:field="*{name}" class="form-input" />
-					</div>
-					<div class="form-group">
-						<label><span class="form-label">[[#{userForm.postalCode}]]</span></label>
-						<input type="text" th:field="*{postalCode}" class="form-input" />
-					</div>
-					<div class="form-group">
-						<label><span class="form-label">[[#{userForm.address}]]</span></label>
-						<textarea rows="6" th:field="*{address}" class="form-textarea"></textarea>
-					</div>
-					<div class="form-group">
-						<label><span class="form-label">[[#{userForm.phoneNumber}]]</span></label>
-						<input type="text" th:field="*{phoneNumber}" class="form-input" />
-					</div>
+	<div id="profilePage">
+		<ol class="pf-steps">
+			<li aria-current="step">Edit</li>
+			<li>Confirm</li>
+			<li>Done</li>
+		</ol>
+
+		<div class="pf-card">
+			<h1>Edit profile</h1>
+			<p class="pf-lead" th:text="#{msg.update.input}"></p>
+
+			<form class="pf-form" th:action="@{/client/user/update/check}" method="post" th:object="${userForm}">
+				<ul class="pf-errors pf-field" role="alert" th:if="${errorMessage != null or #fields.hasErrors('*')}">
+					<li th:if="${errorMessage != null and !#fields.hasErrors('*')}" th:text="${errorMessage}"></li>
+					<li th:each="err : ${#fields.detailedErrors()}" th:text="${err.message}"></li>
+				</ul>
+
+				<!--/* maxlength / pattern: UserForm.java ko rule sanga milne */-->
+				<div class="pf-field">
+					<label for="name" th:text="#{userForm.name}"></label>
+					<input type="text" th:field="*{name}" required maxlength="30" autocomplete="name" />
+				</div>
+				<div class="pf-field">
+					<label for="email" th:text="#{userForm.email}"></label>
+					<input type="email" th:field="*{email}" required autocomplete="email" />
+				</div>
+				<div class="pf-field">
+					<label for="password" th:text="#{userForm.password}"></label>
+					<input type="password" th:field="*{password}" required minlength="8" maxlength="16"
+						pattern="[a-zA-Z0-9]+" title="8 to 16 letters and numbers" autocomplete="new-password"
+						aria-describedby="passwordHint" />
+					<small id="passwordHint">8 to 16 letters and numbers</small>
+				</div>
+				<div class="pf-field is-half">
+					<label for="phoneNumber" th:text="#{userForm.phoneNumber}"></label>
+					<input type="tel" th:field="*{phoneNumber}" required minlength="10" maxlength="11"
+						pattern="[0-9]+" title="10 or 11 digits, no hyphen" autocomplete="tel-national"
+						aria-describedby="phoneHint" />
+					<small id="phoneHint">10 or 11 digits, no hyphen</small>
+				</div>
+				<div class="pf-field is-half">
+					<label for="postalCode" th:text="#{userForm.postalCode}"></label>
+					<input type="text" th:field="*{postalCode}" required minlength="7" maxlength="7" inputmode="numeric"
+						pattern="[0-9]+" title="7 digits, no hyphen" autocomplete="postal-code"
+						aria-describedby="postalHint" />
+					<small id="postalHint">7 digits, no hyphen</small>
+				</div>
+				<div class="pf-field">
+					<label for="address" th:text="#{userForm.address}"></label>
+					<textarea rows="3" th:field="*{address}" required maxlength="150" autocomplete="street-address"></textarea>
 				</div>
 				<input type="hidden" th:field="*{authority}" />
 				<input type="hidden" th:field="*{id}" />
 
-				<div class="form-actions two-buttons">
-					<button type="submit" class="btn btn-primary send_button">Confirm</button>
-					<a th:href="@{/client/user/detail}" class="btn btn-secondary back_button">Back</a>
+				<div class="pf-actions">
+					<button type="submit" class="pf-btn">Continue</button>
+					<a class="pf-btn is-plain" th:href="@{/client/user/detail}">Cancel</a>
 				</div>
 			</form>
 		</div>

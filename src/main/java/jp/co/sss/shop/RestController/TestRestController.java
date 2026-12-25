@@ -3,6 +3,7 @@ package jp.co.sss.shop.RestController;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,7 @@ import jp.co.sss.shop.RestControllerDTO.UserDTO;
 import jp.co.sss.shop.bean.UserBean;
 import jp.co.sss.shop.repository.UserRepository;
 import jp.co.sss.shop.service.UserSearchService;
+import jp.co.sss.shop.util.Constant;
 
 @RestController
 @RequestMapping("/admin/")
@@ -34,7 +36,9 @@ public class TestRestController {
 	            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
 	        }
 	        else {
-	        	List<UserDTO> users = userRepository.findAll().stream()
+	        	// list page jastai: delete nabhayeka ra aafno authority le herna milne user matra
+	        	List<UserDTO> users = userRepository.findUsersListOrderByInsertDate(
+	        			Constant.NOT_DELETED, loginUser.getAuthority(), Pageable.unpaged()).stream()
 	        	.map(user -> new UserDTO(user.getName(), user.getEmail(), user.getId())).toList();
 	        	return ResponseEntity.ok(users);
 	        }

@@ -3,53 +3,125 @@
 	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
 
 <head>
-	<title th:text="#{item}+#{title.list}+' | '+ #{shop.title}"> </title>
+	<title th:text="${currentCategory != null ? currentCategory.name : ''}+' '+#{item}+#{title.list}+' | '+ #{shop.title}"> </title>
 	<meta charset="UTF-8" />
-	<link rel="stylesheet" type="text/css" th:href="@{/css/layout.css}" />
-<link rel="stylesheet" type="text/css" th:href="@{/css/stylesheet.css}" />
-<link rel="stylesheet" type="text/css" th:href="@{/css/hero-slider.css}" />
-	
 </head>
 
-<body th:object="${loginForm}" class="user item_list">
+<body>
+	<!--/* layout le <head> bata title matra linchha, tyasaile CSS yaha link gareko.
+	       Design change garna: static/css/categoryItems.css (sabai rule #categoryPage bhitra chha) */-->
+	<link rel="stylesheet" type="text/css" th:href="@{/css/categoryItems.css}" />
 
-	<h2 th:class="title" th:text="#{item}+#{title.list}"></h2>
+	<div id="categoryPage">
 
-	<div class="sorted_by">
-		<span th:if="${sortType==1}" th:text="#{sort.latest.str}"></span>
-		<a th:unless="${sortType==1}" th:href="@{/client/item/list/1(categoryId=${categoryId})}"
-			th:text="#{sort.latest.str}"></a>
-		<span th:if="${sortType==2}" th:text="#{sort.hotsell.str}"></span>
-		<a th:unless="${sortType==2}" th:href="@{/client/item/list/2(categoryId=${categoryId})}"
-			th:text="#{sort.hotsell.str}"></a>
+		<!--/* ---- Category name + description ---- */-->
+		<nav class="cat-breadcrumb" aria-label="Breadcrumb">
+			<a th:href="@{/}">Home</a>
+			<span aria-hidden="true">/</span>
+			<span th:text="${currentCategory != null ? currentCategory.name : 'Category'}"></span>
+		</nav>
 
-		<p th:text="#{msg.client.item.list.none}" th:if="${#lists.isEmpty(items)}"></p>
+		<div class="cat-heading">
+			<h1 th:text="${currentCategory != null ? currentCategory.name : 'Category not found'}"></h1>
+			<p th:if="${currentCategory != null and !#strings.isEmpty(currentCategory.description)}"
+				th:text="${currentCategory.description}"></p>
+		</div>
 
+		<!--/* ---- Aru category ma jane chips ---- */-->
+		<nav class="cat-chips" aria-label="Categories">
+			<a th:each="cat : ${categories}" class="cat-chip"
+				th:href="@{/items/category/list/all/{id}(id=${cat.id})}"
+				th:classappend="${currentCategory != null and cat.id == currentCategory.id} ? 'is-active'"
+				th:attr="aria-current=${currentCategory != null and cat.id == currentCategory.id ? 'page' : null}"
+				th:text="${cat.name}"></a>
+		</nav>
+
+		<!--/* ---- Item chhaina bhane ---- */-->
+		<div class="cat-empty" th:if="${#lists.isEmpty(items)}">
+			<p th:text="#{msg.client.item.list.none}"></p>
+			<a class="cat-btn" th:href="@{/}">Back to home</a>
+		</div>
+
+		<th:block th:unless="${#lists.isEmpty(items)}">
+			<div class="cat-toolbar">
+				<span th:text="${#lists.size(items)} + (${#lists.size(items)} == 1 ? ' item' : ' items')"></span>
+				<label>
+					Sort by
+					<select id="catSort">
+						<option value="latest" th:text="#{sort.latest.str}"></option>
+						<option value="price-asc">Price: low to high</option>
+						<option value="price-desc">Price: high to low</option>
+					</select>
+				</label>
+			</div>
+
+			<!--/* ---- Product cards ---- */-->
+			<ul class="cat-grid" id="catGrid">
+				<li class="cat-card" th:each="item, status : ${items}"
+					th:with="soldOut=${item.stock != null and item.stock == 0}"
+					th:classappend="${soldOut} ? 'is-sold-out'"
+					th:attr="data-price=${item.price},data-order=${status.index}">
+
+					<div class="cat-card-media">
+						<!--/* naam ko link le nai kaam garchha, tyasaile image link keyboard bata skip */-->
+						<a th:href="@{/items/details/{id}(id=${item.id})}" tabindex="-1" aria-hidden="true">
+							<img th:src="${item.image != null} ? @{/images/{image}(image=${item.image})} : @{/images/common/no_image.jpg}"
+								th:attr="data-fallback=@{/images/common/no_image.jpg}"
+								onerror="this.onerror=null;this.src=this.dataset.fallback" alt="" loading="lazy" />
+						</a>
+						<span class="cat-sold-out" th:if="${soldOut}" th:text="#{data.out.of.stock}"></span>
+						<!--/* class "btn-favourite" common.js ko markFavourites() lai chahinchha */-->
+						<button type="button" class="btn-favourite cat-fav" th:attr="data-item-id=${item.id}"
+							aria-label="Add to favourites" title="Add to favourites"><span class="fav-icon">♡</span></button>
+					</div>
+
+					<div class="cat-card-body">
+						<h2><a th:href="@{/items/details/{id}(id=${item.id})}" th:text="${item.name}"></a></h2>
+						<p class="cat-card-desc" th:text="${item.description}"></p>
+						<p class="cat-price">Rs <span th:text="${#numbers.formatInteger(item.price, 1, 'COMMA')}"></span></p>
+						<button type="button" class="cat-btn cat-add" th:attr="data-item-id=${item.id}"
+							th:disabled="${soldOut}" th:text="${soldOut} ? #{data.out.of.stock} : 'Add to Cart'"></button>
+					</div>
+				</li>
+			</ul>
+		</th:block>
 	</div>
 
+	<script>
+	/* addToCart, toggleFavourite, markFavourites: common.js ma chhan */
+	document.addEventListener("DOMContentLoaded", () => {
+		const active = document.querySelector("#categoryPage .cat-chip.is-active");
+		if (active) {
+			const row = active.parentElement;
+			row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+		}
 
-	<th:block th:if="!${#lists.isEmpty(items)}">
-		<table class="list_table item_detail">
-			<tr>
-				<th th:text="#{data.item.image}"></th>
-				<th th:text="#{data.item.name}"></th>
-				<th th:text="#{data.item.price}"></th>
-				<th th:text="#{category}"></th>
-			</tr>
-			<!--/* Product List */-->
-			<tr th:each="item, status: ${items}">
-			 	<td class="image">
-					<img th:src="@{/images/{image}(image=${item.image})}" th:if="${item.image != null}" />
-					<img th:src="@{/images/common/no_image.jpg}" th:if="${item.image == null}" />
+		const grid = document.getElementById("catGrid");
+		if (!grid) return;
 
-				</td> <td><a th:href="@{/items/details/{id}(id=${item.id})}" th:text="${item.name}"></a></td>
-				<td th:text="${item.price}"></td>
-				<td th:text="${item.category.Name}"></td>
-			</tr>
-		</table>
-	</th:block>
-	
-<script type="text/javascript" th:src="@{/js/common.js}" defer></script>
+		markFavourites();
+
+		grid.addEventListener("click", (event) => {
+			const button = event.target.closest("button");
+			if (!button) return;
+			if (button.classList.contains("cat-fav")) {
+				toggleFavourite(button.dataset.itemId, button);
+			} else if (!button.classList.contains("active")) {
+				addToCart(button.dataset.itemId, button);
+			}
+		});
+
+		const sorters = {
+			"latest": (a, b) => a.dataset.order - b.dataset.order,
+			"price-asc": (a, b) => a.dataset.price - b.dataset.price,
+			"price-desc": (a, b) => b.dataset.price - a.dataset.price
+		};
+		const sortSelect = document.getElementById("catSort");
+		const applySort = () => grid.append(...Array.from(grid.children).sort(sorters[sortSelect.value]));
+		sortSelect.addEventListener("change", applySort);
+		applySort(); // browser le back garda purano choice rakhna sakchha
+	});
+	</script>
 </body>
 
 </html>

@@ -1915,6 +1915,82 @@ p.link_center {
 	}
 }
 
+/* Phone / tablet ma chhoto card (home, search, favourites).
+   ♡ image ko mathi, "Add to Cart" full width. 600px samma 2 ota, 900px samma 3 ota card. */
+@media (max-width: 900px) {
+	.item-card {
+		position: relative;
+	}
+
+	.item-card .item-image-container {
+		height: 120px;
+		background: #fff;
+	}
+
+	.item-card .item-content {
+		gap: 2px;
+		padding: 8px 10px;
+	}
+
+	.item-card .item-name {
+		min-height: 0;
+		font-size: 14px;
+	}
+
+	.item-card .item-price {
+		margin: 0;
+		font-size: 15px;
+	}
+
+	.item-card .item-description {
+		-webkit-line-clamp: 1;
+		flex: none;
+		font-size: 12px;
+	}
+
+	.item-card .item-buttons {
+		padding: 0 10px 10px;
+		border-top: 0;
+		background: none;
+	}
+
+	.item-card .item-buttons button {
+		width: 100%;
+		height: auto;
+		min-height: 38px;
+		margin: 0;
+		padding: 6px 8px;
+		font-size: 13px;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
+	/* favourites page ma ek matra button (Remove) hunchha, tyo tala nai rahanchha */
+	.item-card .item-buttons .btn-favourite:not(:only-child) {
+		position: absolute;
+		top: 6px;
+		right: 6px;
+		width: 40px;
+		min-width: 0;
+		min-height: 40px;
+		padding: 0;
+		border: 1px solid #e0e0e0;
+		border-radius: 50%;
+		font-size: 20px;
+		line-height: 1;
+	}
+
+	.item-card .btn-favourite:not(:only-child) .fav-text {
+		display: none;
+	}
+}
+
+@media (max-width: 600px) {
+	.items-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
 /* ========== MODERN LOGIN PAGE STYLES ========== */
 
 /* Main login wrapper */

@@ -52,6 +52,7 @@ public class UserDetailsController {
 		
 			userBean.setName(user.get().getName());
 			userBean.setEmail(user.get().getEmail());
+			userBean.setPostalCode(user.get().getPostalCode());
 			userBean.setAddress(user.get().getAddress());
 			userBean.setPhoneNumber(user.get().getPhoneNumber());
 			

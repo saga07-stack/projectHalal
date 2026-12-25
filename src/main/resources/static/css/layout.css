@@ -660,6 +660,46 @@ aside.admin_menu {
 	font-size: 12px;
 }
 
+/* Phone ma footer chhoto: Shop | Help sangai, aru full width */
+@media (max-width: 600px) {
+	.site-footer-grid {
+		grid-template-columns: 1fr 1fr;
+		gap: 14px 16px;
+		padding-top: 18px;
+		padding-bottom: 14px;
+		font-size: 13px;
+		line-height: 1.6;
+	}
+
+	/* pahilo = Nepali Pasal, antim = Contact */
+	.site-footer-grid > :first-child,
+	.site-footer-grid > :last-child {
+		grid-column: 1 / -1;
+	}
+
+	.site-footer h3 {
+		margin-bottom: 4px;
+		font-size: 14px;
+	}
+
+	/* aunla le tipna sajilo hos */
+	.site-footer li a {
+		display: block;
+		padding: 3px 0;
+	}
+
+	/* postal code ra address ekai line ma */
+	.site-footer address br:first-of-type {
+		display: none;
+	}
+
+	.site-footer-copy {
+		padding-top: 8px;
+		padding-bottom: 8px;
+		font-size: 11px;
+	}
+}
+
 /* ============================================================================
  * END OF LAYOUT.CSS
  * ============================================================================ */

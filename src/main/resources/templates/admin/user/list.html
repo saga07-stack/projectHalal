@@ -46,17 +46,21 @@
                   
          </table> -->
          
-		<table  class="au-table" id="userTableBody" th:if="!${#lists.isEmpty(users)}">
-			<tr id="tTH" >
+		<table  class="au-table" th:if="!${#lists.isEmpty(users)}">
+			<thead>
+			<tr>
 				<th>[[#{data.id}]]</th>
 				<th>[[#{userForm.name}]]</th>
 				<th>[[#{userForm.email}]]</th>
 				<th>[[#{data.operate}]]</th>
 			</tr>
-			<tr id="test" th:each="user: ${users}">
+			</thead>
+			<tbody id="userTableBody">
+			<tr th:each="user: ${users}">
 				<td th:attr="data-label=#{data.id}" th:text="${user.id}"></td>
 				<td th:attr="data-label=#{userForm.name}">
-					<a class="au-name" th:href="@{/admin/user/detail/{id}(id=${user.id})}">
+					
+					<a  class="au-name" th:href="@{/admin/user/detail/{id}(id=${user.id})}">
 						<span class="au-avatar" th:text="${#strings.substring(user.name, 0, 1)}"></span>
 						<span th:text="${user.name}"></span>
 					</a>
@@ -73,6 +77,7 @@
 					</div>
 				</td>
 			</tr>
+			</tbody>
 		</table>
 
 		<!--/* ページリンク */-->
@@ -104,10 +109,117 @@
 
 		<a th:href="@{/admin/menu}" class="au-btn">Back</a>
 
-		<!--/* layout_4block ko script le yo id khojchha, nahataune */-->
-		<div id="userTableBody">
-		
-		</div>
+	<script th:inline="javascript">
+	const baseUrl = /*[[@{/}]]*/ '/shared_shop/';
+	const loginUserId = /*[[${session.user.id}]]*/ 0;
+	const keywordInput = document.getElementById('userKeyword');
+	const tbody = document.getElementById('userTableBody');
+	const p = document.getElementById('p');
+	const paging = document.querySelector('.au .paging');
+
+	let details = [];
+	async function loadAllDetails(){
+		const response = await fetch(`${baseUrl}admin/users/list`);
+		if(response.ok){
+			details = await response.json();
+			// data aaunu aghi nai type gareko bhaye pheri khojne
+			if(keywordInput.value.trim()) searchUsers();
+		}else{
+			console.error('Status:', response.status);
+		}
+	}
+
+	// euta td banaune (data-label mobile ma dekhincha)
+	function createCell(label, content){
+		const td = document.createElement('td');
+		td.dataset.label = label;
+		td.append(content);
+		return td;
+	}
+
+	// 変更 / 削除 button: POST garna form chahincha
+	function createActionForm(url, text, className, disabled){
+		const form = document.createElement('form');
+		form.action = url;
+		form.method = 'post';
+		const button = document.createElement('button');
+		button.type = 'submit';
+		button.className = className;
+		button.textContent = text;
+		button.disabled = disabled;
+		form.append(button);
+		return form;
+	}
+
+	function renderUsers(users){
+		// header thead ma cha, tesaile yaha user row matra metincha
+		tbody.innerHTML = "";
+		p.textContent = users.length === 0 ? "Kehi bhetiyena" : "";
+
+		for(const user of users){
+			// name ko td bhitra link rakhne (tr > td > a)
+			const avatar = document.createElement('span');
+			avatar.className = 'au-avatar';
+			avatar.textContent = user.name.charAt(0);
+			const nameText = document.createElement('span');
+			nameText.textContent = user.name;
+			const nameLink = document.createElement('a');
+			nameLink.className = 'au-name';
+			nameLink.href = `${baseUrl}admin/user/detail/${user.id}`;
+			nameLink.append(avatar, nameText);
+
+			// aafailai delete garna namilne
+			const actions = document.createElement('div');
+			actions.className = 'au-row-actions';
+			actions.append(
+				createActionForm(`${baseUrl}admin/user/update/input/${user.id}`, '変更', 'au-btn', false),
+				createActionForm(`${baseUrl}admin/user/delete/check/${user.id}`, '削除', 'au-btn au-btn-danger delete', user.id === loginUserId)
+			);
+
+			const tr = document.createElement('tr');
+			tr.append(
+				createCell(/*[[#{data.id}]]*/ 'ID', user.id),
+				createCell(/*[[#{userForm.name}]]*/ 'Name', nameLink),
+				createCell(/*[[#{userForm.email}]]*/ 'Email', user.email),
+				createCell(/*[[#{data.operate}]]*/ 'Action', actions)
+			);
+			tbody.append(tr);
+		}
+	}
+
+	// server le yo page ko lagi dieko row haru, search khali bhaye yinai farkaune
+	const pageRows = tbody ? [...tbody.rows] : [];
+
+	function searchUsers(){
+		const keyword = keywordInput.value.trim().toLowerCase();
+		// search garda sabai user bata khojincha, tesaile page number lukaune
+		paging.style.display = keyword ? 'none' : '';
+		if(!keyword){
+			p.textContent = "";
+			tbody.replaceChildren(...pageRows);
+			return;
+		}
+		renderUsers(details.filter(u =>
+			u.name.toLowerCase().includes(keyword) ||
+			u.email.toLowerCase().includes(keyword) ||
+			u.id.toString().includes(keyword)
+		));
+	}
+
+	// user nai nabhaye table hudaina, tyo bela kehi nagarne
+	if(tbody){
+		keywordInput.addEventListener('input', searchUsers);
+
+		// row ko jaha click gare pani details khulne (link ra button bahek)
+		// server ko row ra search ko row duitai ma chalcha
+		tbody.addEventListener('click', function (event) {
+			if(event.target.closest('a, .au-row-actions')) return;
+			const row = event.target.closest('tr');
+			if(row) window.location.href = row.querySelector('.au-name').href;
+		});
+		loadAllDetails();
+	}
+	</script>
 	</div>
 </body>
 </html>

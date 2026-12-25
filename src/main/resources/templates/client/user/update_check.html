@@ -3,48 +3,43 @@
 	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
 
 <head>
-	<title th:text="#{user}+#{title.update.check}+' | '+ #{shop.title}"> </title>
+	<title th:text="'Confirm Changes | '+ #{shop.title}"> </title>
 	<meta charset="UTF-8" />
 </head>
 
-<body class="user user_update_check">
+<body>
+	<!--/* Design: static/css/profile.css */-->
+	<link rel="stylesheet" type="text/css" th:href="@{/css/profile.css}" />
 
-	<h2 th:class="title" th:text="#{user}+#{title.update.check}"></h2>
-	<p th:class="check_message" th:text="#{msg.update.check}"></p>
-	<div class="user_info_form_area"  th:object="${userForm}">
-		<ul class="input_list">
-			<li>
-				<span class="input_title">[[#{userForm.email}]]</span>
-				<span class="input_value" th:text="*{email}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{userForm.password}]]</span>
-				<span class="input_value">********</span>
-			</li>
-			<li>
-				<span class="input_title">[[#{userForm.name}]]</span>
-				<span class="input_value" th:text="*{name}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{userForm.postalCode}]]</span>
-				<span class="input_value" th:text="*{postalCode}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{userForm.address}]]</span>
-				<span class="input_value" th:text="*{address}"></span>
-			</li>
-			<li>
-				<span class="input_title">[[#{userForm.phoneNumber}]]</span>
-				<span class="input_value" th:text="*{phoneNumber}"></span>
-			</li>
-		</ul>
+	<div id="profilePage">
+		<ol class="pf-steps">
+			<li class="is-done">Edit</li>
+			<li aria-current="step">Confirm</li>
+			<li>Done</li>
+		</ol>
 
-		<form th:action="@{/client/user/update/complete}" method="post">
-			<input type="submit" value="Register" class="send_button" />
-		</form>
-		<form th:action="@{/client/user/update/input}" method="post">
-			<input type="submit" value="Back" class="back_button" />
-		</form>
+		<div class="pf-card">
+			<h1>Check your changes</h1>
+			<p class="pf-lead" th:text="#{msg.update.check}"></p>
+
+			<dl class="pf-list">
+				<div><dt th:text="#{userForm.name}"></dt><dd th:text="${#strings.isEmpty(userForm.name) ? '-' : userForm.name}"></dd></div>
+				<div><dt th:text="#{userForm.email}"></dt><dd th:text="${#strings.isEmpty(userForm.email) ? '-' : userForm.email}"></dd></div>
+				<div><dt th:text="#{userForm.password}"></dt><dd>********</dd></div>
+				<div><dt th:text="#{userForm.phoneNumber}"></dt><dd th:text="${#strings.isEmpty(userForm.phoneNumber) ? '-' : userForm.phoneNumber}"></dd></div>
+				<div><dt th:text="#{userForm.postalCode}"></dt><dd th:text="${#strings.isEmpty(userForm.postalCode) ? '-' : userForm.postalCode}"></dd></div>
+				<div><dt th:text="#{userForm.address}"></dt><dd th:text="${#strings.isEmpty(userForm.address) ? '-' : userForm.address}"></dd></div>
+			</dl>
+
+			<div class="pf-actions">
+				<form th:action="@{/client/user/update/complete}" method="post">
+					<button type="submit" class="pf-btn">Save changes</button>
+				</form>
+				<form th:action="@{/client/user/update/input}" method="post">
+					<button type="submit" class="pf-btn is-plain">Back to edit</button>
+				</form>
+			</div>
+		</div>
 	</div>
 </body>
 

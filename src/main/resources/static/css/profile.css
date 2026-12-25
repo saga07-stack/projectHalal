@@ -1,0 +1,343 @@
+@charset "UTF-8";
+/* ============================================================================
+ * PROFILE PAGES (templates/client/user/detail.html, update_*.html)
+ * Sabai rule #profilePage bhitra chha, tyasaile aru page lai asar gardaina.
+ * Color change garna: talako variables matra change garne.
+ * ========================================================================== */
+#profilePage {
+	--pf-ink: #0f3d3a;
+	--pf-main: #0f766e;
+	--pf-main-dark: #0b5a54;
+	--pf-muted: #4f6664;
+	--pf-line: #d3e2e0;
+	--pf-tint: #e2f0ee;
+	--pf-danger: #b42318;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 8px 0 24px;
+	color: var(--pf-ink);
+	font-size: 1rem;
+}
+
+#profilePage .pf-card {
+	padding: clamp(20px, 5vw, 36px);
+	border: 1px solid var(--pf-line);
+	border-radius: 16px;
+	background: #fff;
+}
+
+#profilePage h1 {
+	margin: 0;
+	font-size: clamp(1.375rem, 4vw, 1.75rem);
+	font-weight: 700;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+#profilePage .pf-lead {
+	margin: 6px 0 0;
+	color: var(--pf-muted);
+	overflow-wrap: anywhere;
+}
+
+#profilePage :is(a, button):focus-visible {
+	outline: 3px solid var(--pf-ink);
+	outline-offset: 2px;
+}
+
+/* ---- Detail page: avatar + naam ---- */
+#profilePage .pf-person {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+#profilePage .pf-person > div {
+	min-width: 0;
+}
+
+#profilePage .pf-avatar {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background: var(--pf-main);
+	color: #fff;
+	font-size: 1.625rem;
+	font-weight: 700;
+}
+
+/* ---- Step: Edit > Confirm > Done ---- */
+#profilePage .pf-steps {
+	display: flex;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+}
+
+#profilePage .pf-steps li {
+	position: relative;
+	flex: 1;
+	margin: 0;
+	color: var(--pf-muted);
+	font-size: 0.875rem;
+	text-align: center;
+	counter-increment: step;
+}
+
+#profilePage .pf-steps li::before {
+	content: counter(step);
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	margin: 0 auto 6px;
+	border: 2px solid var(--pf-line);
+	border-radius: 50%;
+	background: #fff;
+	font-weight: 700;
+}
+
+/* step haru jodne line */
+#profilePage .pf-steps li + li::after {
+	content: "";
+	position: absolute;
+	top: 15px;
+	right: 50%;
+	width: 100%;
+	height: 2px;
+	background: var(--pf-line);
+}
+
+#profilePage .pf-steps li.is-done::before,
+#profilePage .pf-steps li[aria-current]::before {
+	border-color: var(--pf-main);
+	background: var(--pf-main);
+	color: #fff;
+}
+
+#profilePage .pf-steps li.is-done::before {
+	content: "\2713";
+}
+
+#profilePage .pf-steps li.is-done + li::after {
+	background: var(--pf-main);
+}
+
+#profilePage .pf-steps li[aria-current] {
+	color: var(--pf-ink);
+	font-weight: 700;
+}
+
+/* ---- Info list (detail + confirm) ---- */
+#profilePage .pf-list {
+	margin: 24px 0 0;
+}
+
+#profilePage .pf-list > div {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr);
+	gap: 4px 16px;
+	padding: 14px 0;
+	border-top: 1px solid var(--pf-line);
+}
+
+#profilePage .pf-list dt {
+	color: var(--pf-muted);
+	font-size: 0.9375rem;
+}
+
+#profilePage .pf-list dd {
+	margin: 0;
+	font-weight: 600;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+/* ---- Form ---- */
+#profilePage .pf-form {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 18px 16px;
+	margin-top: 24px;
+}
+
+#profilePage .pf-field {
+	grid-column: 1 / -1;
+	min-width: 0;
+}
+
+#profilePage .pf-field.is-half {
+	grid-column: auto;
+}
+
+#profilePage .pf-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 0.9375rem;
+	font-weight: 600;
+}
+
+#profilePage .pf-field :is(input, textarea) {
+	display: block;
+	width: 100%;
+	min-height: 46px;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #8fa9a6;
+	border-radius: 10px;
+	background: #fff;
+	color: var(--pf-ink);
+	font-size: 1rem; /* 16px: iPhone ma zoom hudaina */
+	line-height: 1.5;
+}
+
+#profilePage .pf-field textarea {
+	resize: vertical;
+}
+
+#profilePage .pf-field :is(input, textarea):focus {
+	border-color: var(--pf-main);
+	outline: 3px solid var(--pf-tint);
+}
+
+#profilePage .pf-field input[readonly] {
+	background: var(--pf-tint);
+}
+
+#profilePage .pf-field small {
+	display: block;
+	margin-top: 5px;
+	color: var(--pf-muted);
+	font-size: 0.8125rem;
+}
+
+#profilePage .pf-errors {
+	margin: 0;
+	padding: 12px 16px;
+	border: 1px solid #f3b8b2;
+	border-radius: 10px;
+	background: #fef3f2;
+	color: var(--pf-danger);
+	list-style: none;
+}
+
+#profilePage .pf-errors li {
+	margin: 2px 0;
+}
+
+/* ---- Buttons ---- */
+#profilePage .pf-actions {
+	display: grid;
+	grid-auto-columns: minmax(0, 1fr);
+	grid-auto-flow: column;
+	grid-column: 1 / -1;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+#profilePage .pf-form .pf-actions {
+	margin-top: 6px;
+}
+
+#profilePage .pf-actions form {
+	margin: 0;
+}
+
+#profilePage .pf-btn {
+	/* width/height/margin: stylesheet.css ko global button rule lai hataauna */
+	display: block;
+	float: none;
+	width: 100%;
+	height: auto;
+	min-height: 48px;
+	margin: 0;
+	padding: 11px 18px;
+	border: 1px solid var(--pf-main);
+	border-radius: 10px;
+	background: var(--pf-main);
+	color: #fff;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.5;
+	text-align: center;
+	text-decoration: none;
+	text-shadow: none;
+	transition: background-color 0.15s;
+}
+
+#profilePage .pf-btn:hover {
+	background: var(--pf-main-dark);
+}
+
+#profilePage .pf-btn.is-plain {
+	background: #fff;
+	color: var(--pf-main);
+}
+
+#profilePage .pf-btn.is-plain:hover {
+	background: var(--pf-tint);
+}
+
+#profilePage .pf-withdraw {
+	margin: 16px 0 0;
+	text-align: center;
+}
+
+#profilePage .pf-withdraw button {
+	display: block;
+	float: none;
+	width: auto;
+	height: auto;
+	min-height: 44px;
+	margin: 0 auto;
+	padding: 8px 16px;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	text-shadow: none;
+	color: var(--pf-danger);
+	font-size: 0.9375rem;
+	text-decoration: underline;
+}
+
+/* ---- Complete page ---- */
+#profilePage .pf-done {
+	text-align: center;
+}
+
+#profilePage .pf-tick {
+	display: grid;
+	place-items: center;
+	width: 72px;
+	height: 72px;
+	margin: 0 auto 16px;
+	border-radius: 50%;
+	background: var(--pf-tint);
+	color: var(--pf-main);
+}
+
+/* ---- Phone ---- */
+@media (max-width: 520px) {
+	#profilePage .pf-list > div {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 10px 0;
+	}
+
+	#profilePage .pf-list dt {
+		font-size: 0.8125rem;
+	}
+
+	#profilePage .pf-field.is-half {
+		grid-column: 1 / -1;
+	}
+
+	#profilePage .pf-actions {
+		grid-auto-flow: row;
+	}
+}

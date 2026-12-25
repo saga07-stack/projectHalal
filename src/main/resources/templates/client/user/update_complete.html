@@ -3,14 +3,35 @@
 	th:replace="~{common/layout_5block :: layout(~{::title},~{::body/content()})}">
 
 <head>
-	<title th:text="#{user}+#{title.update.complete}+' | '+ #{shop.title}"> </title>
+	<title th:text="'Profile Updated | '+ #{shop.title}"> </title>
 	<meta charset="UTF-8" />
 </head>
 
-<body class="user user_update_complete">
-	<h2 th:class="title" th:text="#{user}+#{title.update.complete}"></h2>
-	<p th:class="complete_message" th:text="#{user}+#{msg.update.complete}"></p>
-	<p class="complete_link"><a th:href="@{/client/user/detail}" th:text="#{user}+#{msg.back.to.detail}"></a></p>
+<body>
+	<!--/* Design: static/css/profile.css */-->
+	<link rel="stylesheet" type="text/css" th:href="@{/css/profile.css}" />
+
+	<div id="profilePage">
+		<ol class="pf-steps">
+			<li class="is-done">Edit</li>
+			<li class="is-done">Confirm</li>
+			<li class="is-done" aria-current="step">Done</li>
+		</ol>
+
+		<div class="pf-card pf-done">
+			<span class="pf-tick" aria-hidden="true">
+				<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+					stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+			</span>
+			<h1>Profile updated</h1>
+			<p class="pf-lead" th:text="#{msg.update.complete}"></p>
+
+			<div class="pf-actions">
+				<a class="pf-btn" th:href="@{/client/user/detail}">View my profile</a>
+				<a class="pf-btn is-plain" th:href="@{/}">Back to home</a>
+			</div>
+		</div>
+	</div>
 </body>
 
 </html>
