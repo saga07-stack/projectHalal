@@ -1,8 +1,10 @@
 package jp.co.sss.shop.controller.client.user;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -23,8 +25,14 @@ import jp.co.sss.shop.repository.UserRepository;
 @Controller
 public class UserDetailsController {
 
-	@Autowired
+	private final BCryptPasswordEncoder passwordEncoder;
+    @Autowired
 	private UserRepository userRepository;
+
+
+    UserDetailsController(BCryptPasswordEncoder passwordEncoder) {
+        this.passwordEncoder = passwordEncoder;
+    }
 	
 	
 	@GetMapping("client/user/detail")
@@ -34,16 +42,7 @@ public class UserDetailsController {
 			) {
 
 		
-//		  if (session.getAttribute("user") == null) { model.addAttribute("message",
-//		  "Session time out"); return "redirect:/login"; }
-//	
-//		Integer userId = ((UserBean)session.getAttribute("user")).getId().intValue();
-//		
-//		if(userId == null) {
-//			return "redirect:/client/user/login";
-//		}
-//		
-		
+
 	Optional<User> user = userRepository.findById(((UserBean) session.getAttribute("user")).getId());
 		
 	if (user.isPresent()) {
@@ -61,7 +60,7 @@ public class UserDetailsController {
 			session.setAttribute("userBean", userBean);
 		} else {
 			// ユーザーが見つからない場合の処理
-			return "redirect:/client/user/login";
+			return "redirect:/login";
 		}
 		
 	//	session.setAttribute("userBean", user);
@@ -89,7 +88,7 @@ public class UserDetailsController {
 		UserBean userBean = (UserBean) session.getAttribute("userBean");
 		
 		if(userBean == null) {
-			return "redirect:/client/user/login";
+			return "redirect:/login";
 		}
 		
 		model.addAttribute("userForm", userBean);
@@ -109,7 +108,7 @@ public class UserDetailsController {
 			@Valid @ModelAttribute UserForm userForm, BindingResult result, Model model
 			) {
 		
-		
+		System.out.println("trigger from client/user/update/check");
 		
 		Boolean hasErrors = result.hasErrors();
 		hasErrors = false;
@@ -121,6 +120,16 @@ public class UserDetailsController {
  	
 		if( hasAlreadyUser != null && hasAlreadyUser.getId().equals(userId)    ) { //yedi recent user ra email same ho bhane chordine 
 		//	return "redirect:/client/user/update/email";
+	
+					userForm.setEmail(email);
+				userForm.setPassword(password);
+				userForm.setName(name);
+				userForm.setPostalCode(postalCode);
+				userForm.setAddress(address);
+				userForm.setPhoneNumber(phoneNumber);
+				session.setAttribute("newEmail", email);
+				session.setAttribute("updateUserForm", userForm);
+				
 			return "client/user/update_check";
 		
 		}else	if(hasAlreadyUser != null) {  // email check bhayo ani found bhayo 
@@ -131,6 +140,7 @@ public class UserDetailsController {
 				return "client/user/update_input";
 			}	
 			}else if(hasAlreadyUser == null)  {
+				
 				userForm.setEmail(email);
 				userForm.setPassword(password);
 				userForm.setName(name);
@@ -139,12 +149,13 @@ public class UserDetailsController {
 				userForm.setPhoneNumber(phoneNumber);
 				session.setAttribute("newEmail", email);
 				session.setAttribute("updateUserForm", userForm);
-				return "redirect:/client/user/update/email";
+						return "redirect:/client/user/email/update/input";
 			
 			
         
 				 }
-	
+			
+	           
 		
 				
 	
@@ -165,6 +176,32 @@ public class UserDetailsController {
 		return "client/user/update_email2";
 	}
 	
+	@PostMapping("client/user/update/complete")
+	public String getMethodName(
+		Model model , HttpSession session 
+	) {
+		UserForm userForm =(UserForm) session.getAttribute("updateUserForm");
+
+       UserBean userBean = (UserBean) session.getAttribute("user");
+	  if(userBean == null){
+		return"redirect:/login";
+	  }
+	
+	    User user = userRepository.findByIdAndDeleteFlag(userBean.getId(), 0);
+		LocalDate date = LocalDate.now();
+        user.setEmail(userForm.getEmail());
+		user.setAddress(userForm.getAddress());
+		user.setName(userForm.getName());
+		user.setPhoneNumber(userForm.getPhoneNumber());
+		user.setPostalCode(userForm.getPostalCode());
+		user.setPassword(passwordEncoder.encode(userForm.getPassword()));
+
+
+		user.setUpdatedDate(date);
+		userRepository.save(user);
+	
+		return"client/user/update_complete";
+	}
 	
 	
 }

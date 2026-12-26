@@ -1,6 +1,7 @@
 package jp.co.sss.shop.entity;
 
 import java.sql.Date;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -80,7 +81,18 @@ public class User {
 	 */
 	@Column(insertable = false)
 	private Date insertDate;
+     
+	 @Column (name ="updated_at")
+	 private LocalDate updatedDate;
 
+
+	 public LocalDate getUpdatedDate(){
+		return updatedDate;
+	 }
+
+	 public void setUpdatedDate(LocalDate updatedDate){
+		this.updatedDate = updatedDate;
+	 }
 	/**
 	 * 会員IDの取得
 	 * @return 会員ID
