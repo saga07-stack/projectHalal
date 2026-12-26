@@ -1,7 +1,5 @@
-2026/12/24 
-aailea ko recently condition ma  hamro search function lay kam gareara ko cha bhane 
-pailako jastai banauna ko lagi aaba 2 ta btn set garna baki cha ani name ma link 
-set gareara details page ma jan milne banauna parne kam baki cha and 
-pagable banaune kam baki cha tyo pura gareara  aaba aru page haru ma 
-pani search function add gardai jane time milayera 
- 
+2026/12/26
+bholi ko lagi aailea hami UserDetailsController ma kam garera ko chau ra line no 152 ko redirect ko 
+controller pachi ko path chaina ra mail send garne logic haru aapnu parne cha ani update garauna parcha 
+redirect pachi ko html page ma submit btn ko pani link check garear controller banaune 
+ani bug during changes.txt ko ma hami aailea profile edit ko section ma 1-3 ma aako chau 
